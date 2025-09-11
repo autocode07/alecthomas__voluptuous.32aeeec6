@@ -303,7 +303,7 @@ class VirtualPathComponent(str):
         return self.__str__()
 
 
-class Schema(object):
+class Schema():
     """A validation schema.
 
     The schema is a Python tree-like structure where nodes are pattern
