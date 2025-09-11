@@ -883,8 +883,9 @@ class Object(dict):
     """Indicate that we should work with attributes, not keys."""
 
     def __init__(self, schema, cls=UNDEFINED):
-        self.cls = cls
+        """Initialize Object validator with schema and optional class type."""
         super(Object, self).__init__(schema)
+        self.cls = cls
 
 
 class Marker(object):
