@@ -1773,7 +1773,7 @@ class DefaultTo(object):
         return v
 
     def __repr__(self):
-        return 'DefaultTo(%s)' % (self.default_value(),)
+        return 'DefaultTo(%r)' % (self.default_value(),)
 
 
 class SetTo(object):
