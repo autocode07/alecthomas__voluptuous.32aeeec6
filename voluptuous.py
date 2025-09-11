@@ -904,7 +904,7 @@ class Marker(object):
             raise Invalid(self.msg)
 
     def __str__(self):
-        return str(self.schema)
+        return str(self.errors[0])
 
     def __repr__(self):
         return repr(self.schema)
