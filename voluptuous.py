@@ -229,6 +229,7 @@ class InclusiveInvalid(Invalid):
 
 class SequenceTypeInvalid(Invalid):
     """The type found is not a sequence type."""
+    pass
 
 
 class TypeInvalid(Invalid):
