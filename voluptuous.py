@@ -162,23 +162,26 @@ class Invalid(Error):
 
     """
 
-    def __init__(self, message, path=None, error_message=None, error_type=None):
-        Error.__init__(self, message)
+    def __init__(self, message, path=None, error_message=None, error_type=None
+        ):
+        """Initialize Invalid exception with message and optional path."""
+        super(Invalid, self).__init__(message)
+        self.message = message
         self.path = path or []
-        self.error_message = error_message or message
+        self.error_message = error_message
         self.error_type = error_type
 
     @property
     def msg(self):
-        return self.args[0]
+        """Return the error message."""
+        return self.message
 
     def __str__(self):
-        path = ' @ data[%s]' % ']['.join(map(repr, self.path)) \
-            if self.path else ''
-        output = Exception.__str__(self)
-        if self.error_type:
-            output += ' for ' + self.error_type
-        return output + path
+        """Format the error message with path information."""
+        if self.path:
+            path_str = "".join("[%r]" % key for key in self.path)
+            return "%s @ data%s" % (self.message, path_str)
+        return self.message
 
 
 class MultipleInvalid(Invalid):
