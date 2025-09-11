@@ -910,7 +910,10 @@ class Marker(object):
         return repr(self.schema)
 
     def __lt__(self, other):
-        return self.schema < other.schema
+        """TODO: Implement this function"""
+        if hasattr(other, 'schema'):
+            return str(self.schema) < str(other.schema)
+        return str(self.schema) < str(other)
 
 
 class Optional(Marker):
