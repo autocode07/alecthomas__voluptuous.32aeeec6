@@ -369,8 +369,8 @@ class Schema(object):
         type_ = type(schema)
         if type_ is type:
             type_ = schema
-        if type_ in (bool, int, long, str, unicode, float, complex, object,
-                     list, dict, type(None)) or callable(schema):
+        if callable(schema) or type_ in (bool, int, long, str, unicode, float, complex, object,
+                     list, dict, type(None)):
             return _compile_scalar(schema)
         raise SchemaError('unsupported schema data type %r' %
                           type(schema).__name__)
