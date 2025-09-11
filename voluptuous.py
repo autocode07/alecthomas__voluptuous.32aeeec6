@@ -784,17 +784,11 @@ def _compile_scalar(schema):
 
     if callable(schema):
         def validate_callable(path, data):
+            """TODO: Implement this function"""
             try:
                 return schema(data)
-            except ValueError as e:
+            except ValueError:
                 raise ValueInvalid('not a valid value', path)
-            except MultipleInvalid as e:
-                for error in e.errors:
-                    error.path = path + error.path
-                raise
-            except Invalid as e:
-                e.path = path + e.path
-                raise
         return validate_callable
 
     def validate_value(path, data):
