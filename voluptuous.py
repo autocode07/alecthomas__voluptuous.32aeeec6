@@ -1164,10 +1164,15 @@ def message(default=None, cls=None):
         def check(msg=None, clsoverride=None):
             @wraps(f)
             def wrapper(*args, **kwargs):
+                """TODO: Implement this function"""
                 try:
                     return f(*args, **kwargs)
                 except ValueError:
-                    raise (clsoverride or cls or ValueInvalid)(msg or default or 'invalid value')
+                    # Determine which message to use
+                    final_msg = msg if msg is not None else default if default is not None else 'not a valid value'
+                    # Determine which exception class to use
+                    final_cls = clsoverride if clsoverride is not None else cls if cls is not None else Invalid
+                    raise final_cls(final_msg)
             return wrapper
         return check
     return decorator
