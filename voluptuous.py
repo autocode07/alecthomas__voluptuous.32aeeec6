@@ -1797,6 +1797,7 @@ class SetTo(object):
 
 
 class ExactSequenceInvalid(Invalid):
+    """The sequence does not match the exact sequence pattern."""
     pass
 
 
