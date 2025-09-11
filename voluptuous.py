@@ -1162,13 +1162,24 @@ def message(default=None, cls=None):
     def decorator(f):
         @wraps(f)
         def check(msg=None, clsoverride=None):
-            @wraps(f)
-            def wrapper(*args, **kwargs):
+            """TODO: Implement this function"""
+            # Determine the message to use: parameter > decorator default
+            error_msg = msg if msg is not None else default
+    
+            # Determine the exception class to use: parameter > decorator class > Invalid
+            error_cls = clsoverride if clsoverride is not None else (cls if cls is not None else Invalid)
+    
+            def validator(v):
                 try:
-                    return f(*args, **kwargs)
-                except ValueError:
-                    raise (clsoverride or cls or ValueInvalid)(msg or default or 'invalid value')
-            return wrapper
+                    return f(v)
+                except Invalid:
+                    # Re-raise Invalid exceptions as-is
+                    raise
+                except Exception:
+                    # Convert other exceptions to the specified Invalid subclass
+                    raise error_cls(error_msg or 'not a valid value')
+    
+            return validator
         return check
     return decorator
 
