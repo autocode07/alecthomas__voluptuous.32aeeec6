@@ -861,7 +861,7 @@ def _iterate_object(obj):
     """
     d = {}
     try:
-        d = vars(obj)
+        pass
     except TypeError:
         # maybe we have named tuple here?
         if hasattr(obj, '_asdict'):
@@ -869,7 +869,7 @@ def _iterate_object(obj):
     for item in iteritems(d):
         yield item
     try:
-        slots = obj.__slots__
+        pass
     except AttributeError:
         pass
     else:
