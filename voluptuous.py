@@ -1187,10 +1187,9 @@ def truth(f):
     """
     @wraps(f)
     def check(v):
-        t = f(v)
-        if not t:
-            raise ValueError
-        return v
+        if f(v):
+            return v
+        raise ValueInvalid('not a valid value')
     return check
 
 
