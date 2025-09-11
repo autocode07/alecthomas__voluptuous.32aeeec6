@@ -1566,13 +1566,6 @@ class Range(object):
                     self.msg or 'value must be lower than %s' % self.max)
         return v
 
-    def __repr__(self):
-        return ('Range(min=%r, max=%r, min_included=%r,'
-                ' max_included=%r, msg=%r)' % (self.min, self.max,
-                                               self.min_included,
-                                               self.max_included,
-                                               self.msg))
-
 
 class Clamp(object):
     """Clamp a value to a range.
