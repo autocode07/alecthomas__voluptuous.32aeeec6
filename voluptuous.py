@@ -1336,11 +1336,6 @@ class Any(object):
     ...   validate(4)
     """
 
-    def __init__(self, *validators, **kwargs):
-        self.validators = validators
-        self.msg = kwargs.pop('msg', None)
-        self._schemas = [Schema(val, **kwargs) for val in validators]
-
     def __call__(self, v):
         error = None
         for schema in self._schemas:
@@ -1353,6 +1348,11 @@ class Any(object):
             if error:
                 raise error if self.msg is None else AnyInvalid(self.msg)
             raise AnyInvalid(self.msg or 'no valid value found')
+
+    def __init__(self, *validators, **kwargs):
+        self.validators = validators
+        self.msg = kwargs.pop('msg', None)
+        self._schemas = [Schema(val, **kwargs) for val in validators]
 
     def __repr__(self):
         return 'Any([%s])' % (", ".join(repr(v) for v in self.validators))
