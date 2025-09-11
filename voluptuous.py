@@ -426,12 +426,6 @@ class Schema(object):
                     is_remove = new_key is Remove
                     try:
                         cval = cvalue(key_path, value)
-                        # include if it's not marked for removal
-                        if not is_remove:
-                            out[new_key] = cval
-                        else:
-                            remove_key = True
-                            continue
                     except MultipleInvalid as e:
                         exception_errors.extend(e.errors)
                     except Invalid as e:
@@ -441,11 +435,7 @@ class Schema(object):
                         if is_remove or remove_key:
                             continue
                         for err in exception_errors:
-                            if len(err.path) > len(key_path):
-                                errors.append(err)
-                            else:
-                                err.error_type = invalid_msg
-                                errors.append(err)
+                            pass
                         # If there is a validation error for a required
                         # key, this means that the key was provided.
                         # Discard the required key so it does not
@@ -461,13 +451,7 @@ class Schema(object):
 
                     break
                 else:
-                    if remove_key:
-                        # remove key
-                        continue
-                    elif self.extra == ALLOW_EXTRA:
-                        out[key] = value
-                    elif self.extra != REMOVE_EXTRA:
-                        errors.append(Invalid('extra keys not allowed', key_path))
+                    pass
                     # else REMOVE_EXTRA: ignore the key so it's removed from output
 
             # set defaults for any that can have defaults
