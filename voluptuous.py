@@ -1840,12 +1840,10 @@ class Literal(object):
         self.lit = lit
 
     def __call__(self, value, msg=None):
-        if self.lit != value:
-            raise LiteralInvalid(
-                msg or '%s not match for %s' % (value, self.lit)
-            )
-        else:
-            return self.lit
+        """TODO: Implement this function"""
+        if value != self.lit:
+            raise LiteralInvalid(msg or 'not a valid value')
+        return value
 
     def __str__(self):
         return str(self.lit)
