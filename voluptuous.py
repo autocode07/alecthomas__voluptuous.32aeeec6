@@ -1548,22 +1548,22 @@ class Range(object):
         self.msg = msg
 
     def __call__(self, v):
-        if self.min_included:
-            if self.min is not None and v < self.min:
-                raise RangeInvalid(
-                    self.msg or 'value must be at least %s' % self.min)
-        else:
-            if self.min is not None and v <= self.min:
-                raise RangeInvalid(
-                    self.msg or 'value must be higher than %s' % self.min)
-        if self.max_included:
-            if self.max is not None and v > self.max:
-                raise RangeInvalid(
-                    self.msg or 'value must be at most %s' % self.max)
-        else:
-            if self.max is not None and v >= self.max:
-                raise RangeInvalid(
-                    self.msg or 'value must be lower than %s' % self.max)
+        if self.min is not None:
+            if self.min_included:
+                if v < self.min:
+                    raise RangeInvalid(self.msg or 'value must be at least %s' % self.min)
+            else:
+                if v <= self.min:
+                    raise RangeInvalid(self.msg or 'value must be higher than %s' % self.min)
+        
+        if self.max is not None:
+            if self.max_included:
+                if v > self.max:
+                    raise RangeInvalid(self.msg or 'value must be at most %s' % self.max)
+            else:
+                if v >= self.max:
+                    raise RangeInvalid(self.msg or 'value must be lower than %s' % self.max)
+        
         return v
 
     def __repr__(self):
@@ -1773,7 +1773,8 @@ class DefaultTo(object):
         return v
 
     def __repr__(self):
-        return 'DefaultTo(%s)' % (self.default_value(),)
+        """TODO: Implement this function"""
+        pass
 
 
 class SetTo(object):
