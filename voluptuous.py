@@ -814,6 +814,7 @@ def _compile_itemsort():
         return isinstance(key_, Remove)
 
     def is_marker(key_):
+        """TODO: Implement this function"""
         return isinstance(key_, Marker)
 
     def is_type(key_):
