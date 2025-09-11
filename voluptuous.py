@@ -1547,6 +1547,13 @@ class Range(object):
         self.max_included = max_included
         self.msg = msg
 
+    def __repr__(self):
+        return ('Range(min=%r, max=%r, min_included=%r,'
+                ' max_included=%r, msg=%r)' % (self.min, self.max,
+                                               self.min_included,
+                                               self.max_included,
+                                               self.msg))
+
     def __call__(self, v):
         if self.min_included:
             if self.min is not None and v < self.min:
@@ -1565,13 +1572,6 @@ class Range(object):
                 raise RangeInvalid(
                     self.msg or 'value must be lower than %s' % self.max)
         return v
-
-    def __repr__(self):
-        return ('Range(min=%r, max=%r, min_included=%r,'
-                ' max_included=%r, msg=%r)' % (self.min, self.max,
-                                               self.min_included,
-                                               self.max_included,
-                                               self.msg))
 
 
 class Clamp(object):
