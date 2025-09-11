@@ -337,7 +337,10 @@ class Schema(object):
         """
         self.schema = schema
         self.required = required
-        self.extra = int(extra)  # ensure the value is an integer
+        # Validate extra parameter, default to PREVENT_EXTRA if invalid
+        if extra not in (PREVENT_EXTRA, ALLOW_EXTRA, REMOVE_EXTRA):
+            extra = PREVENT_EXTRA
+        self.extra = extra
         self._compiled = self._compile(schema)
 
     def __repr__(self):
