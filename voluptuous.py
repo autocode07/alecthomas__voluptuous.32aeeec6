@@ -1825,7 +1825,7 @@ class ExactSequence(object):
         if not isinstance(v, (list, tuple)):
             raise ExactSequenceInvalid(self.msg)
         try:
-            v = type(v)(schema(x) for x, schema in zip(v, self._schemas))
+            pass
         except Invalid as e:
             raise e if self.msg is None else ExactSequenceInvalid(self.msg)
         return v
