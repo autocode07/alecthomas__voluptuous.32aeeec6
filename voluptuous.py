@@ -182,8 +182,9 @@ class Invalid(Error):
 
 
 class MultipleInvalid(Invalid):
-    def __init__(self, errors=None):
-        self.errors = errors[:] if errors else []
+    def __init__(self, errors):
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
         return 'MultipleInvalid(%r)' % self.errors
