@@ -162,23 +162,26 @@ class Invalid(Error):
 
     """
 
-    def __init__(self, message, path=None, error_message=None, error_type=None):
-        Error.__init__(self, message)
+    def __init__(self, message, path=None, error_message=None, error_type=None
+        ):
+        """Initialize Invalid exception with message and optional path."""
+        super(Invalid, self).__init__(message)
+        self.message = message
         self.path = path or []
-        self.error_message = error_message or message
+        self.error_message = error_message
         self.error_type = error_type
 
     @property
     def msg(self):
-        return self.args[0]
+        """Return the error message."""
+        return self.message
 
     def __str__(self):
-        path = ' @ data[%s]' % ']['.join(map(repr, self.path)) \
-            if self.path else ''
-        output = Exception.__str__(self)
-        if self.error_type:
-            output += ' for ' + self.error_type
-        return output + path
+        """Format the error message with path information."""
+        if self.path:
+            path_str = "".join("[%r]" % key for key in self.path)
+            return "%s @ data%s" % (self.message, path_str)
+        return self.message
 
 
 class MultipleInvalid(Invalid):
@@ -1588,19 +1591,29 @@ class Clamp(object):
     """
 
     def __init__(self, min=None, max=None, msg=None):
+        """TODO: Implement this function"""
         self.min = min
         self.max = max
         self.msg = msg
 
     def __call__(self, v):
+        """TODO: Implement this function"""
         if self.min is not None and v < self.min:
-            v = self.min
+            return self.min
         if self.max is not None and v > self.max:
-            v = self.max
+            return self.max
         return v
 
     def __repr__(self):
-        return 'Clamp(min=%s, max=%s)' % (self.min, self.max)
+        """TODO: Implement this function"""
+        args = []
+        if self.min is not None:
+            args.append(f"min={self.min}")
+        if self.max is not None:
+            args.append(f"max={self.max}")
+        if self.msg is not None:
+            args.append(f"msg={self.msg!r}")
+        return f"Clamp({', '.join(args)})"
 
 
 class LengthInvalid(Invalid):
@@ -1797,6 +1810,7 @@ class SetTo(object):
 
 
 class ExactSequenceInvalid(Invalid):
+    """The sequence does not match the exact sequence pattern."""
     pass
 
 
