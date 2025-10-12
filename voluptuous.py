@@ -428,10 +428,10 @@ class Schema(object):
                         cval = cvalue(key_path, value)
                         # include if it's not marked for removal
                         if not is_remove:
-                            out[new_key] = cval
-                        else:
                             remove_key = True
                             continue
+                        else:
+                            out[new_key] = cval
                     except MultipleInvalid as e:
                         exception_errors.extend(e.errors)
                     except Invalid as e:
