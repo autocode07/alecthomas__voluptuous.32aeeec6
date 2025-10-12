@@ -672,10 +672,6 @@ class Schema(object):
             if not isinstance(data, seq_type):
                 raise SequenceTypeInvalid('expected a %s' % seq_type_name, path)
 
-            # Empty seq schema, allow any data.
-            if not schema:
-                return data
-
             out = []
             invalid = None
             errors = []
