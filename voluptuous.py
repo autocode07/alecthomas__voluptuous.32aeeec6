@@ -1616,13 +1616,24 @@ class Length(object):
         self.msg = msg
 
     def __call__(self, v):
-        if self.min is not None and len(v) < self.min:
-            raise LengthInvalid(
-                self.msg or 'length of value must be at least %s' % self.min)
-        if self.max is not None and len(v) > self.max:
-            raise LengthInvalid(
-                self.msg or 'length of value must be at most %s' % self.max)
-        return v
+        if self.schema is None:
+            if v is not None:
+                raise Invalid('expected None')
+            return v
+        elif self.schema is bool:
+            if not isinstance(v, bool):
+                raise BooleanInvalid('expected boolean')
+            return v
+        elif isinstance(self.schema, type):
+            if not isinstance(v, self.schema):
+                raise TypeInvalid('expected {0}'.format(self.schema.__name__))
+            return v
+        elif callable(self.schema):
+            return self.schema(v)
+        else:
+            if v != self.schema:
+                raise ScalarInvalid('not a valid value')
+            return v
 
     def __repr__(self):
         return 'Length(min=%s, max=%s)' % (self.min, self.max)
