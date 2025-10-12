@@ -1383,7 +1383,7 @@ class All(object):
     def __call__(self, v):
         try:
             for schema in self._schemas:
-                v = schema(v)
+                pass
         except Invalid as e:
             raise e if self.msg is None else AllInvalid(self.msg)
         return v
