@@ -773,36 +773,29 @@ def _compile_scalar(schema):
     >>> with raises(Invalid, 'not a valid value'):
     ...   _compile_scalar(lambda v: float(v))([], 'a')
     """
-    if isinstance(schema, type):
-        def validate_instance(path, data):
-            if isinstance(data, schema):
-                return data
-            else:
-                msg = 'expected %s' % schema.__name__
-                raise TypeInvalid(msg, path)
-        return validate_instance
-
     if callable(schema):
-        def validate_callable(path, data):
-            try:
-                return schema(data)
-            except ValueError as e:
-                raise ValueInvalid('not a valid value', path)
-            except MultipleInvalid as e:
-                for error in e.errors:
-                    error.path = path + error.path
-                raise
-            except Invalid as e:
-                e.path = path + e.path
-                raise
-        return validate_callable
-
-    def validate_value(path, data):
-        if data != schema:
-            raise ScalarInvalid('not a valid value', path)
-        return data
-
-    return validate_value
+        if isinstance(schema, type):
+            # It's a type, so check isinstance
+            def validate_type(path, data):
+                if not isinstance(data, schema):
+                    raise TypeInvalid('expected %s' % schema.__name__, path)
+                return data
+            return validate_type
+        else:
+            # It's a callable function/lambda
+            def validate_callable(path, data):
+                try:
+                    return schema(data)
+                except (ValueError, TypeError):
+                    raise ValueInvalid('not a valid value', path)
+            return validate_callable
+    else:
+        # It's a literal value
+        def validate_value(path, data):
+            if data != schema:
+                raise ScalarInvalid('not a valid value', path)
+            return data
+        return validate_value
 
 
 def _compile_itemsort():
