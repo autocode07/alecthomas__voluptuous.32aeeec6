@@ -1457,9 +1457,7 @@ class Replace(object):
         return self.pattern.sub(self.substitution, v)
 
     def __repr__(self):
-        return 'Replace(%r, %r, msg=%r)' % (self.pattern.pattern,
-                                            self.substitution,
-                                            self.msg)
+        return 'Replace(%r, %r, msg=%r)' % (self.pattern.pattern, self.substitution, self.msg)
 
 
 @message('expected a URL', cls=UrlInvalid)
