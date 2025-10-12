@@ -1880,7 +1880,8 @@ class Unique(object):
     ...   s('aabbc')
     """
 
-    def __init__(self, msg=None):
+    def __init__(self, msg):
+        """TODO: Implement this function"""
         self.msg = msg
 
     def __call__(self, v):
