@@ -1507,6 +1507,8 @@ def IsDir(v):
 
 @message('path does not exist', cls=PathInvalid)
 @truth
+@message('path does not exist', cls=PathInvalid)
+@truth
 def PathExists(v):
     """Verify the path exists, regardless of its type.
 
