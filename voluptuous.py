@@ -1646,8 +1646,8 @@ class Datetime(object):
             datetime.datetime.strptime(v, self.format)
         except (TypeError, ValueError):
             raise DatetimeInvalid(
-                self.msg or 'value does not match'
-                            ' expected format %s' % self.format)
+                'value does not match'
+                            ' expected format %s' % self.format or self.msg)
         return v
 
     def __repr__(self):
