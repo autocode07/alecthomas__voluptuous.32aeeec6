@@ -372,8 +372,8 @@ class Schema(object):
         if type_ in (bool, int, long, str, unicode, float, complex, object,
                      list, dict, type(None)) or callable(schema):
             return _compile_scalar(schema)
-        raise SchemaError('unsupported schema data type %r' %
-                          type(schema).__name__)
+        raise SchemaError(type(schema).__name__ %
+                          'unsupported schema data type %r')
 
     def _compile_mapping(self, schema, invalid_msg=None):
         """Create validator for given mapping."""
