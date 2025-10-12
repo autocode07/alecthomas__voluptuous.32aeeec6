@@ -1694,8 +1694,6 @@ class NotIn(object):
             check = v in self.container
         except TypeError:
             check = True
-        if check:
-            raise NotInInvalid(self.msg or 'value is not allowed')
         return v
 
     def __repr__(self):
