@@ -133,9 +133,11 @@ UNDEFINED = Undefined()
 
 
 def default_factory(value):
-    if value is UNDEFINED or callable(value):
+    """TODO: Implement this function"""
+    if callable(value):
         return value
-    return lambda: value
+    else:
+        return lambda: value
 
 
 # options for extra keys
