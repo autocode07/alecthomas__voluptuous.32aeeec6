@@ -745,8 +745,6 @@ class Schema(object):
         """
 
         assert type(self.schema) == dict and type(schema) == dict, 'Both schemas must be dictionary-based'
-
-        result = self.schema.copy()
         result.update(schema)
 
         result_required = (required if required is not None else self.required)
