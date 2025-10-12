@@ -899,8 +899,6 @@ class Marker(object):
         try:
             return self._schema(v)
         except Invalid as e:
-            if not self.msg or len(e.path) > 1:
-                raise
             raise Invalid(self.msg)
 
     def __str__(self):
