@@ -940,44 +940,9 @@ class Optional(Marker):
         self.default = default_factory(default)
 
 
-class Exclusive(Optional):
-    """Mark a node in the schema as exclusive.
-
-    Exclusive keys inherited from Optional:
-
-    >>> schema = Schema({Exclusive('alpha', 'angles'): int, Exclusive('beta', 'angles'): int})
-    >>> schema({'alpha': 30})
-    {'alpha': 30}
-
-    Keys inside a same group of exclusion cannot be together, it only makes sense for dictionaries:
-
-    >>> with raises(MultipleInvalid, "two or more values in the same group of exclusion 'angles' @ data[<angles>]"):
-    ...   schema({'alpha': 30, 'beta': 45})
-
-    For example, API can provides multiple types of authentication, but only one works in the same time:
-
-    >>> msg = 'Please, use only one type of authentication at the same time.'
-    >>> schema = Schema({
-    ... Exclusive('classic', 'auth', msg=msg):{
-    ...     Required('email'): basestring,
-    ...     Required('password'): basestring
-    ...     },
-    ... Exclusive('internal', 'auth', msg=msg):{
-    ...     Required('secret_key'): basestring
-    ...     },
-    ... Exclusive('social', 'auth', msg=msg):{
-    ...     Required('social_network'): basestring,
-    ...     Required('token'): basestring
-    ...     }
-    ... })
-
-    >>> with raises(MultipleInvalid, "Please, use only one type of authentication at the same time. @ data[<auth>]"):
-    ...     schema({'classic': {'email': 'foo@example.com', 'password': 'bar'},
-    ...             'social': {'social_network': 'barfoo', 'token': 'tEMp'}})
-    """
-    def __init__(self, schema, group_of_exclusion, msg=None):
-        super(Exclusive, self).__init__(schema, msg=msg)
-        self.group_of_exclusion = group_of_exclusion
+def __init__(self, schema, group_of_exclusion, msg=None):
+    super(Exclusive, self).__init__(schema, msg=msg)
+    self.group_of_exclusion = group_of_exclusion
 
 
 class Inclusive(Optional):
