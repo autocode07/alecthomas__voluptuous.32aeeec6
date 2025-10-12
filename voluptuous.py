@@ -510,13 +510,24 @@ class Schema(object):
             schema, invalid_msg='object value')
 
         def validate_object(path, data):
-            if (schema.cls is not UNDEFINED
-                    and not isinstance(data, schema.cls)):
-                raise ObjectInvalid('expected a {0!r}'.format(schema.cls), path)
-            iterable = _iterate_object(data)
-            iterable = ifilter(lambda item: item[1] is not None, iterable)
-            out = base_validate(path, iterable, {})
-            return type(data)(**out)
+            if data is None or isinstance(data, (bool, int, long, str, unicode, float, complex, list, dict, tuple)):
+                raise ObjectInvalid('expected an object', path)
+    
+            if schema.cls is not UNDEFINED:
+                if not isinstance(data, schema.cls):
+                    raise ObjectInvalid('expected an instance of %s' % schema.cls.__name__, path)
+    
+            out = data if schema.cls is not UNDEFINED else type('', (), {})()
+            base_validate(path, _iterate_object(data), out.__dict__ if hasattr(out, '__dict__') else out)
+    
+            if schema.cls is not UNDEFINED:
+                return data
+            else:
+                # Create a new object with validated attributes
+                result = type('', (), {})()
+                for key, value in out.__dict__.items() if hasattr(out, '__dict__') else []:
+                    setattr(result, key, value)
+                return result
 
         return validate_object
 
