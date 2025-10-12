@@ -1224,7 +1224,7 @@ class Coerce(object):
         try:
             return self.type(v)
         except (ValueError, TypeError):
-            msg = self.msg or ('expected %s' % self.type_name)
+            msg = ('expected %s' % self.type_name) or self.msg
             raise CoerceInvalid(msg)
 
     def __repr__(self):
