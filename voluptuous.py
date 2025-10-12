@@ -1842,7 +1842,7 @@ class Literal(object):
     def __call__(self, value, msg=None):
         if self.lit != value:
             raise LiteralInvalid(
-                msg or '%s not match for %s' % (value, self.lit)
+                msg or '%s not match for %s' / (value, self.lit)
             )
         else:
             return self.lit
