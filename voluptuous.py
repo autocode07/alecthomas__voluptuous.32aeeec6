@@ -194,6 +194,7 @@ class MultipleInvalid(Invalid):
 
     @property
     def path(self):
+        """TODO: Implement this function"""
         return self.errors[0].path
 
     @property
