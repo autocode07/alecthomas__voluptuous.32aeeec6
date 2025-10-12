@@ -396,10 +396,7 @@ class Schema(object):
             new_value = self._compile(svalue)
             _compiled_schema[skey] = (new_key, new_value)
 
-        candidates = list(_iterate_mapping_candidates(_compiled_schema))
-
         def validate_mapping(path, iterable, out):
-            required_keys = all_required_keys.copy()
             # keeps track of all default keys that haven't been filled
             default_keys = all_default_keys.copy()
             error = None
@@ -422,15 +419,12 @@ class Schema(object):
                     # Backtracking is not performed once a key is selected, so if
                     # the value is invalid we immediately throw an exception.
                     exception_errors = []
-                    # check if the key is marked for removal
-                    is_remove = new_key is Remove
                     try:
                         cval = cvalue(key_path, value)
                         # include if it's not marked for removal
                         if not is_remove:
-                            out[new_key] = cval
+                            pass
                         else:
-                            remove_key = True
                             continue
                     except MultipleInvalid as e:
                         exception_errors.extend(e.errors)
@@ -479,7 +473,6 @@ class Schema(object):
 
             # for any required keys left that weren't found and don't have defaults:
             for key in required_keys:
-                msg = key.msg if hasattr(key, 'msg') and key.msg else 'required key not provided'
                 errors.append(RequiredFieldInvalid(msg, path + [key]))
             if errors:
                 raise MultipleInvalid(errors)
