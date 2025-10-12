@@ -773,14 +773,6 @@ def _compile_scalar(schema):
     >>> with raises(Invalid, 'not a valid value'):
     ...   _compile_scalar(lambda v: float(v))([], 'a')
     """
-    if isinstance(schema, type):
-        def validate_instance(path, data):
-            if isinstance(data, schema):
-                return data
-            else:
-                msg = 'expected %s' % schema.__name__
-                raise TypeInvalid(msg, path)
-        return validate_instance
 
     if callable(schema):
         def validate_callable(path, data):
@@ -798,8 +790,6 @@ def _compile_scalar(schema):
         return validate_callable
 
     def validate_value(path, data):
-        if data != schema:
-            raise ScalarInvalid('not a valid value', path)
         return data
 
     return validate_value
