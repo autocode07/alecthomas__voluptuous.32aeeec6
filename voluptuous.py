@@ -1634,24 +1634,25 @@ class DatetimeInvalid(Invalid):
 
 class Datetime(object):
     """Validate that the value matches the datetime format."""
-
     DEFAULT_FORMAT = '%Y-%m-%dT%H:%M:%S.%fZ'
 
     def __init__(self, format=None, msg=None):
+        """Initialize datetime validator with format and message."""
         self.format = format or self.DEFAULT_FORMAT
         self.msg = msg
 
     def __call__(self, v):
+        """Validate that v matches the datetime format."""
         try:
             datetime.datetime.strptime(v, self.format)
-        except (TypeError, ValueError):
+            return v
+        except (ValueError, TypeError):
             raise DatetimeInvalid(
-                self.msg or 'value does not match'
-                            ' expected format %s' % self.format)
-        return v
+                self.msg or 'value does not match expected format %s' % self.format)
 
     def __repr__(self):
-        return 'Datetime(format=%s)' % self.format
+        """Return string representation of the validator."""
+        return 'Datetime(format=%r, msg=%r)' % (self.format, self.msg)
 
 
 class InInvalid(Invalid):
