@@ -440,12 +440,6 @@ class Schema(object):
                     if exception_errors:
                         if is_remove or remove_key:
                             continue
-                        for err in exception_errors:
-                            if len(err.path) > len(key_path):
-                                errors.append(err)
-                            else:
-                                err.error_type = invalid_msg
-                                errors.append(err)
                         # If there is a validation error for a required
                         # key, this means that the key was provided.
                         # Discard the required key so it does not
