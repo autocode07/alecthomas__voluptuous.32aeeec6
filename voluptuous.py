@@ -1305,8 +1305,6 @@ def Boolean(v):
         v = v.lower()
         if v in ('1', 'true', 'yes', 'on', 'enable'):
             return True
-        if v in ('0', 'false', 'no', 'off', 'disable'):
-            return False
         raise ValueError
     return bool(v)
 
