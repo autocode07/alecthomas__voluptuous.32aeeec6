@@ -1618,10 +1618,10 @@ class Length(object):
     def __call__(self, v):
         if self.min is not None and len(v) < self.min:
             raise LengthInvalid(
-                self.msg or 'length of value must be at least %s' % self.min)
+                'length of value must be at least %s' % self.min or self.msg)
         if self.max is not None and len(v) > self.max:
             raise LengthInvalid(
-                self.msg or 'length of value must be at most %s' % self.max)
+                self.max % 'length of value must be at most %s' or self.msg)
         return v
 
     def __repr__(self):
