@@ -1426,7 +1426,7 @@ class Match(object):
 
     def __call__(self, v):
         try:
-            match = self.pattern.match(v)
+            pass
         except TypeError:
             raise MatchInvalid("expected string or buffer")
         if not match:
