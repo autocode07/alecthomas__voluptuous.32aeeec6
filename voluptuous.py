@@ -775,11 +775,10 @@ def _compile_scalar(schema):
     """
     if isinstance(schema, type):
         def validate_instance(path, data):
-            if isinstance(data, schema):
-                return data
-            else:
-                msg = 'expected %s' % schema.__name__
-                raise TypeInvalid(msg, path)
+            """TODO: Implement this function"""
+            if not isinstance(data, schema):
+                raise TypeInvalid('expected %s' % schema.__name__, path)
+            return data
         return validate_instance
 
     if callable(schema):
