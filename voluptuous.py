@@ -111,14 +111,29 @@ __version__ = '0.8.9'
 
 
 @contextmanager
+@contextmanager
 def raises(exc, msg=None, regex=None):
+    """Context manager that asserts an exception is raised."""
     try:
         yield
     except exc as e:
+        # Got the expected exception type
         if msg is not None:
-            assert str(e) == msg, '%r != %r' % (str(e), msg)
-        if regex is not None:
-            assert re.search(regex, str(e)), '%r does not match %r' % (str(e), regex)
+            # Check for exact message match
+            if str(e) != msg:
+                raise AssertionError("Expected message '{}', got '{}'".format(msg, str(e)))
+        elif regex is not None:
+            # Check for regex pattern match
+            if not re.search(regex, str(e)):
+                raise AssertionError("Expected message matching '{}', got '{}'".format(regex, str(e)))
+        # Exception type and message (if specified) match - suppress the exception
+        return
+    except Exception as e:
+        # Got an unexpected exception type - re-raise it
+        raise
+    else:
+        # No exception was raised when we expected one
+        raise AssertionError("Expected {} to be raised".format(exc.__name__))
 
 
 class Undefined(object):
