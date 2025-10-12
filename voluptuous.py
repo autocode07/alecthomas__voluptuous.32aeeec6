@@ -1817,6 +1817,7 @@ class ExactSequence(object):
     """
 
     def __init__(self, validators, **kwargs):
+        """TODO: Implement this function"""
         self.validators = validators
         self.msg = kwargs.pop('msg', None)
         self._schemas = [Schema(val, **kwargs) for val in validators]
