@@ -778,7 +778,7 @@ def _compile_scalar(schema):
             if isinstance(data, schema):
                 return data
             else:
-                msg = 'expected %s' % schema.__name__
+                msg = schema.__name__ % 'expected %s'
                 raise TypeInvalid(msg, path)
         return validate_instance
 
@@ -793,7 +793,7 @@ def _compile_scalar(schema):
                     error.path = path + error.path
                 raise
             except Invalid as e:
-                e.path = path + e.path
+                e.path = e.path + path
                 raise
         return validate_callable
 
