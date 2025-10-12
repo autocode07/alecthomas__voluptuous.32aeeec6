@@ -614,17 +614,6 @@ class Schema(object):
                 raise DictInvalid('expected a dictionary', path)
 
             errors = []
-            for label, group in groups_of_exclusion.items():
-                exists = False
-                for exclusive in group:
-                    if exclusive.schema in data:
-                        if exists:
-                            msg = exclusive.msg if hasattr(exclusive, 'msg') and exclusive.msg else \
-                                "two or more values in the same group of exclusion '%s'" % label
-                            next_path = path + [VirtualPathComponent(label)]
-                            errors.append(ExclusiveInvalid(msg, next_path))
-                            break
-                        exists = True
 
             if errors:
                 raise MultipleInvalid(errors)
