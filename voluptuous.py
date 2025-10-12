@@ -1637,8 +1637,9 @@ class Datetime(object):
 
     DEFAULT_FORMAT = '%Y-%m-%dT%H:%M:%S.%fZ'
 
-    def __init__(self, format=None, msg=None):
-        self.format = format or self.DEFAULT_FORMAT
+    def __init__(self, format, msg):
+        """TODO: Implement this function"""
+        self.format = format
         self.msg = msg
 
     def __call__(self, v):
