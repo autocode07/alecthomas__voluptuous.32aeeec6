@@ -743,15 +743,22 @@ class Schema(object):
         :param required: if set, overrides `required` of this `Schema`
         :param extra: if set, overrides `extra` of this `Schema`
         """
-
-        assert type(self.schema) == dict and type(schema) == dict, 'Both schemas must be dictionary-based'
-
-        result = self.schema.copy()
-        result.update(schema)
-
-        result_required = (required if required is not None else self.required)
-        result_extra = (extra if extra is not None else self.extra)
-        return Schema(result, required=result_required, extra=result_extra)
+        if not isinstance(self.schema, collections.Mapping):
+            raise SchemaError('Current schema is not dictionary-based')
+        if not isinstance(schema, collections.Mapping):
+            raise SchemaError('Provided schema is not dictionary-based')
+    
+        # Create a new merged schema - start with current schema and update with provided schema
+        merged_schema = {}
+        merged_schema.update(self.schema)
+        merged_schema.update(schema)
+    
+        # Use current Schema's parameters as defaults, allow overriding
+        new_required = required if required is not None else self.required
+        new_extra = extra if extra is not None else self.extra
+    
+        # Return a new Schema instance
+        return Schema(merged_schema, required=new_required, extra=new_extra)
 
 
 def _compile_scalar(schema):
@@ -1255,7 +1262,8 @@ def IsTrue(v):
     ... except MultipleInvalid as e:
     ...   assert isinstance(e.errors[0], TrueInvalid)
     """
-    return v
+    """TODO: Implement this function"""
+    pass
 
 
 @message('value was not false', cls=FalseInvalid)
