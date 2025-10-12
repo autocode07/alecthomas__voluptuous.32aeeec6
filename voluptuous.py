@@ -1389,10 +1389,7 @@ class All(object):
         return v
 
     def __repr__(self):
-        return 'All(%s, msg=%r)' % (
-            ", ".join(repr(v) for v in self.validators),
-            self.msg
-        )
+        return 'All([%s])' % (", ".join(repr(v) for v in self.validators))
 
 
 # Convenience alias
