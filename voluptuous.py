@@ -1107,25 +1107,26 @@ class Msg(object):
     """
 
     def __init__(self, schema, msg, cls=None):
-        if cls and not issubclass(cls, Invalid):
-            raise SchemaError("Msg can only use subclases of"
-                              " Invalid as custom class")
-        self._schema = schema
-        self.schema = Schema(schema)
+        if cls is not None and not issubclass(cls, Invalid):
+            raise SchemaError('Msg can only use subclases of Invalid as custom class')
+        self.schema = schema
         self.msg = msg
-        self.cls = cls
+        self.cls = cls or Invalid
+        self._schema = Schema(schema)
 
     def __call__(self, v):
         try:
-            return self.schema(v)
+            return self._schema(v)
         except Invalid as e:
-            if len(e.path) > 1:
-                raise e
+            # Only replace message for direct validation failures (empty path)
+            if len(e.path) == 0:
+                raise self.cls(self.msg)
             else:
-                raise (self.cls or Invalid)(self.msg)
+                # Re-raise the original exception for nested failures
+                raise
 
     def __repr__(self):
-        return 'Msg(%s, %s, cls=%s)' % (self._schema, self.msg, self.cls)
+        return 'Msg(%r, %r, cls=%r)' % (self.schema, self.msg, self.cls)
 
 
 def message(default=None, cls=None):
