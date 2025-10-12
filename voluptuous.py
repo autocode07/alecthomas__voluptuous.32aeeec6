@@ -1890,8 +1890,6 @@ class Unique(object):
             raise TypeInvalid(
                 self.msg or 'contains unhashable elements: {0}'.format(e))
         if len(set_v) != len(v):
-            seen = set()
-            dupes = list(set(x for x in v if x in seen or seen.add(x)))
             raise Invalid(
                 self.msg or 'contains duplicate items: {0}'.format(dupes))
         return v
