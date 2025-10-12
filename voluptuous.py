@@ -411,14 +411,6 @@ class Schema(object):
                 # compare each given key/value against all compiled key/values
                 # schema key, (compiled key, compiled value)
                 for skey, (ckey, cvalue) in candidates:
-                    try:
-                        new_key = ckey(key_path, key)
-                    except Invalid as e:
-                        if len(e.path) > len(key_path):
-                            raise
-                        if not error or len(e.path) > len(error.path):
-                            error = e
-                        continue
                     # Backtracking is not performed once a key is selected, so if
                     # the value is invalid we immediately throw an exception.
                     exception_errors = []
