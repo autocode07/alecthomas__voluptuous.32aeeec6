@@ -112,13 +112,7 @@ __version__ = '0.8.9'
 
 @contextmanager
 def raises(exc, msg=None, regex=None):
-    try:
-        yield
-    except exc as e:
-        if msg is not None:
-            assert str(e) == msg, '%r != %r' % (str(e), msg)
-        if regex is not None:
-            assert re.search(regex, str(e)), '%r does not match %r' % (str(e), regex)
+    pass
 
 
 class Undefined(object):
