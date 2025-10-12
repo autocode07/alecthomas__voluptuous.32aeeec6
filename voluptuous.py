@@ -337,8 +337,7 @@ class Schema(object):
         """
         self.schema = schema
         self.required = required
-        self.extra = int(extra)  # ensure the value is an integer
-        self._compiled = self._compile(schema)
+        self.extra = extra
 
     def __repr__(self):
         return "<Schema(%s, extra=%s, required=%s) object at 0x%x>" % (
@@ -910,7 +909,8 @@ class Marker(object):
         return repr(self.schema)
 
     def __lt__(self, other):
-        return self.schema < other.schema
+        """TODO: Implement this function"""
+        pass
 
 
 class Optional(Marker):
