@@ -859,24 +859,13 @@ def _iterate_object(obj):
     defined __slots__.
 
     """
-    d = {}
-    try:
-        d = vars(obj)
-    except TypeError:
-        # maybe we have named tuple here?
-        if hasattr(obj, '_asdict'):
-            d = obj._asdict()
-    for item in iteritems(d):
-        yield item
-    try:
-        slots = obj.__slots__
-    except AttributeError:
-        pass
+    if hasattr(obj, '__slots__'):
+        for attr in obj.__slots__:
+            if hasattr(obj, attr):
+                yield attr, getattr(obj, attr)
     else:
-        for key in slots:
-            if key != '__dict__':
-                yield (key, getattr(obj, key))
-    raise StopIteration()
+        for attr, value in iteritems(getattr(obj, '__dict__', {})):
+            yield attr, value
 
 
 class Object(dict):
@@ -935,9 +924,10 @@ class Optional(Marker):
     >>> schema({'key2':'value'})
     {'key2': 'value'}
     """
+
     def __init__(self, schema, msg=None, default=UNDEFINED):
-        super(Optional, self).__init__(schema, msg=msg)
-        self.default = default_factory(default)
+        """TODO: Implement this function"""
+        pass
 
 
 class Exclusive(Optional):
