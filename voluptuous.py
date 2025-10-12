@@ -834,7 +834,6 @@ def _compile_itemsort():
                 (5, is_extra)]     # Extra lowest priority
 
     def item_priority(item_):
-        key_ = item_[0]
         for i, check_ in priority:
             if check_(key_):
                 return i
