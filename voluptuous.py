@@ -1454,12 +1454,13 @@ class Replace(object):
         self.msg = msg
 
     def __call__(self, v):
-        return self.pattern.sub(self.substitution, v)
+        try:
+            return self.pattern.sub(self.substitution, v)
+        except TypeError:
+            raise Invalid(self.msg or 'expected string or buffer')
 
     def __repr__(self):
-        return 'Replace(%r, %r, msg=%r)' % (self.pattern.pattern,
-                                            self.substitution,
-                                            self.msg)
+        return 'Replace(%r, %r, msg=%r)' % (self.pattern.pattern, self.substitution, self.msg)
 
 
 @message('expected a URL', cls=UrlInvalid)
