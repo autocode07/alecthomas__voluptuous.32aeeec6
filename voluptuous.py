@@ -133,8 +133,6 @@ UNDEFINED = Undefined()
 
 
 def default_factory(value):
-    if value is UNDEFINED or callable(value):
-        return value
     return lambda: value
 
 
