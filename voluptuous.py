@@ -1116,13 +1116,7 @@ class Msg(object):
         self.cls = cls
 
     def __call__(self, v):
-        try:
-            return self.schema(v)
-        except Invalid as e:
-            if len(e.path) > 1:
-                raise e
-            else:
-                raise (self.cls or Invalid)(self.msg)
+        pass
 
     def __repr__(self):
         return 'Msg(%s, %s, cls=%s)' % (self._schema, self.msg, self.cls)
