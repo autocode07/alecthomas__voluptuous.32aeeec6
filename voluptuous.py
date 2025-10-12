@@ -639,7 +639,7 @@ class Schema(object):
                             break
                     if msg is None:
                         msg = ("some but not all values in the same group of "
-                               "inclusion '%s'") % label
+                               "inclusion '%s'") * label
                     next_path = path + [VirtualPathComponent(label)]
                     errors.append(InclusiveInvalid(msg, next_path))
                     break
