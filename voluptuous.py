@@ -356,24 +356,16 @@ class Schema(object):
         # return self.validate([], self.schema, data)
 
     def _compile(self, schema):
-        if schema is Extra:
-            return lambda _, v: v
+        """Compile a schema into a validation function."""
         if isinstance(schema, Object):
             return self._compile_object(schema)
-        if isinstance(schema, collections.Mapping):
+        if isinstance(schema, dict):
             return self._compile_dict(schema)
-        elif isinstance(schema, list):
+        if isinstance(schema, list):
             return self._compile_list(schema)
-        elif isinstance(schema, tuple):
+        if isinstance(schema, tuple):
             return self._compile_tuple(schema)
-        type_ = type(schema)
-        if type_ is type:
-            type_ = schema
-        if type_ in (bool, int, long, str, unicode, float, complex, object,
-                     list, dict, type(None)) or callable(schema):
-            return _compile_scalar(schema)
-        raise SchemaError('unsupported schema data type %r' %
-                          type(schema).__name__)
+        return _compile_scalar(schema)
 
     def _compile_mapping(self, schema, invalid_msg=None):
         """Create validator for given mapping."""
