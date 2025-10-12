@@ -182,29 +182,41 @@ class Invalid(Error):
 
 
 class MultipleInvalid(Invalid):
+
     def __init__(self, errors=None):
-        self.errors = errors[:] if errors else []
+        """TODO: Implement this function"""
+        self.errors = errors or []
 
     def __repr__(self):
-        return 'MultipleInvalid(%r)' % self.errors
+        """TODO: Implement this function"""
+        return f"MultipleInvalid({self.errors!r})"
 
     @property
     def msg(self):
-        return self.errors[0].msg
+        """TODO: Implement this function"""
+        if not self.errors:
+            return "multiple errors occurred"
+        return "; ".join(str(error) for error in self.errors)
 
     @property
     def path(self):
-        return self.errors[0].path
+        """TODO: Implement this function"""
+        if self.errors and hasattr(self.errors[0], 'path'):
+            return self.errors[0].path
+        return []
 
     @property
     def error_message(self):
-        return self.errors[0].error_message
+        """TODO: Implement this function"""
+        return self.msg
 
     def add(self, error):
+        """TODO: Implement this function"""
         self.errors.append(error)
 
     def __str__(self):
-        return str(self.errors[0])
+        """TODO: Implement this function"""
+        return self.msg
 
 
 class RequiredFieldInvalid(Invalid):
