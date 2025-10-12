@@ -1255,7 +1255,7 @@ def IsTrue(v):
     ... except MultipleInvalid as e:
     ...   assert isinstance(e.errors[0], TrueInvalid)
     """
-    return v
+    return bool(v)
 
 
 @message('value was not false', cls=FalseInvalid)
