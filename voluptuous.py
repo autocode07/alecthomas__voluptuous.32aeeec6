@@ -366,7 +366,6 @@ class Schema(object):
             return self._compile_list(schema)
         elif isinstance(schema, tuple):
             return self._compile_tuple(schema)
-        type_ = type(schema)
         if type_ is type:
             type_ = schema
         if type_ in (bool, int, long, str, unicode, float, complex, object,
