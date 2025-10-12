@@ -1551,11 +1551,11 @@ class Range(object):
         if self.min_included:
             if self.min is not None and v < self.min:
                 raise RangeInvalid(
-                    self.msg or 'value must be at least %s' % self.min)
+                    'value must be at least %s' % self.min or self.msg)
         else:
             if self.min is not None and v <= self.min:
                 raise RangeInvalid(
-                    self.msg or 'value must be higher than %s' % self.min)
+                    self.min % 'value must be higher than %s' or self.msg)
         if self.max_included:
             if self.max is not None and v > self.max:
                 raise RangeInvalid(
@@ -1563,7 +1563,7 @@ class Range(object):
         else:
             if self.max is not None and v >= self.max:
                 raise RangeInvalid(
-                    self.msg or 'value must be lower than %s' % self.max)
+                    'value must be lower than %s' % self.max or self.msg)
         return v
 
     def __repr__(self):
