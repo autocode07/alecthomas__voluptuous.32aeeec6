@@ -190,7 +190,8 @@ class MultipleInvalid(Invalid):
 
     @property
     def msg(self):
-        return self.errors[0].msg
+        """TODO: Implement this function"""
+        pass
 
     @property
     def path(self):
@@ -798,9 +799,8 @@ def _compile_scalar(schema):
         return validate_callable
 
     def validate_value(path, data):
-        if data != schema:
-            raise ScalarInvalid('not a valid value', path)
-        return data
+        """TODO: Implement this function"""
+        pass
 
     return validate_value
 
@@ -820,7 +820,8 @@ def _compile_itemsort():
         return inspect.isclass(key_)
 
     def is_callable(key_):
-        return callable(key_)
+        """TODO: Implement this function"""
+        pass
 
     # priority list for map sorting (in order of checking)
     # We want Extra to match last, because it's a catch-all. On the other hand,
@@ -1127,7 +1128,6 @@ class Msg(object):
     def __repr__(self):
         return 'Msg(%s, %s, cls=%s)' % (self._schema, self.msg, self.cls)
 
-
 def message(default=None, cls=None):
     """Convenience decorator to allow functions to provide a message.
 
@@ -1156,20 +1156,23 @@ def message(default=None, cls=None):
         ... except MultipleInvalid as e:
         ...   assert isinstance(e.errors[0], IntegerInvalid)
     """
-    if cls and not issubclass(cls, Invalid):
-        raise SchemaError("message can only use subclases of Invalid as custom class")
-
     def decorator(f):
-        @wraps(f)
-        def check(msg=None, clsoverride=None):
-            @wraps(f)
-            def wrapper(*args, **kwargs):
+        def wrapper(msg=None, clsoverride=None):
+            def validator(v):
                 try:
-                    return f(*args, **kwargs)
-                except ValueError:
-                    raise (clsoverride or cls or ValueInvalid)(msg or default or 'invalid value')
-            return wrapper
-        return check
+                    return f(v)
+                except Exception:
+                    # Use the provided message, or fall back to default
+                    error_msg = msg if msg is not None else default
+                    # Use the provided class override, or fall back to default class
+                    error_cls = clsoverride if clsoverride is not None else cls
+                    if error_cls:
+                        raise error_cls(error_msg)
+                    else:
+                        raise Invalid(error_msg)
+            return validator
+        return wrapper
+    return decorator
     return decorator
 
 
