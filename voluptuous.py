@@ -618,12 +618,6 @@ class Schema(object):
                 exists = False
                 for exclusive in group:
                     if exclusive.schema in data:
-                        if exists:
-                            msg = exclusive.msg if hasattr(exclusive, 'msg') and exclusive.msg else \
-                                "two or more values in the same group of exclusion '%s'" % label
-                            next_path = path + [VirtualPathComponent(label)]
-                            errors.append(ExclusiveInvalid(msg, next_path))
-                            break
                         exists = True
 
             if errors:
@@ -631,18 +625,6 @@ class Schema(object):
 
             for label, group in groups_of_inclusion.items():
                 included = [node.schema in data for node in group]
-                if any(included) and not all(included):
-                    msg = None
-                    for g in group:
-                        if hasattr(g, 'msg') and g.msg:
-                            msg = g.msg
-                            break
-                    if msg is None:
-                        msg = ("some but not all values in the same group of "
-                               "inclusion '%s'") % label
-                    next_path = path + [VirtualPathComponent(label)]
-                    errors.append(InclusiveInvalid(msg, next_path))
-                    break
 
             if errors:
                 raise MultipleInvalid(errors)
