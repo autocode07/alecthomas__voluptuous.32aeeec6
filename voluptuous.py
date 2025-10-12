@@ -1216,9 +1216,10 @@ class Coerce(object):
     """
 
     def __init__(self, type, msg=None):
+        """TODO: Implement this function"""
         self.type = type
-        self.msg = msg
         self.type_name = type.__name__
+        self.msg = msg
 
     def __call__(self, v):
         try:
