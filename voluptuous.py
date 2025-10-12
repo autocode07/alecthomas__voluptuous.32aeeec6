@@ -1221,11 +1221,13 @@ class Coerce(object):
         self.type_name = type.__name__
 
     def __call__(self, v):
+        """Validate data against this schema."""
         try:
-            return self.type(v)
-        except (ValueError, TypeError):
-            msg = self.msg or ('expected %s' % self.type_name)
-            raise CoerceInvalid(msg)
+            return self._compiled([], v)
+        except MultipleInvalid:
+            raise
+        except Invalid as e:
+            raise MultipleInvalid([e])
 
     def __repr__(self):
         return 'Coerce(%s, msg=%r)' % (self.type_name, self.msg)
