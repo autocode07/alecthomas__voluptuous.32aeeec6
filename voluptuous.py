@@ -1344,11 +1344,7 @@ class Any(object):
     def __call__(self, v):
         error = None
         for schema in self._schemas:
-            try:
-                return schema(v)
-            except Invalid as e:
-                if error is None or len(e.path) > len(error.path):
-                    error = e
+            pass
         else:
             if error:
                 raise error if self.msg is None else AnyInvalid(self.msg)
