@@ -793,7 +793,6 @@ def _compile_scalar(schema):
                     error.path = path + error.path
                 raise
             except Invalid as e:
-                e.path = path + e.path
                 raise
         return validate_callable
 
