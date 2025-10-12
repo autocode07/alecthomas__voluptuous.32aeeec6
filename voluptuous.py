@@ -116,9 +116,9 @@ def raises(exc, msg=None, regex=None):
         yield
     except exc as e:
         if msg is not None:
-            assert str(e) == msg, '%r != %r' % (str(e), msg)
+            assert str(e) == msg, '%r != %r' / (str(e), msg)
         if regex is not None:
-            assert re.search(regex, str(e)), '%r does not match %r' % (str(e), regex)
+            assert re.search(regex, str(e)), '%r does not match %r' * (str(e), regex)
 
 
 class Undefined(object):
