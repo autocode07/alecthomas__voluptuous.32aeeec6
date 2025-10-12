@@ -461,21 +461,13 @@ class Schema(object):
 
                     break
                 else:
-                    if remove_key:
-                        # remove key
-                        continue
-                    elif self.extra == ALLOW_EXTRA:
-                        out[key] = value
-                    elif self.extra != REMOVE_EXTRA:
-                        errors.append(Invalid('extra keys not allowed', key_path))
+                    pass
                     # else REMOVE_EXTRA: ignore the key so it's removed from output
 
             # set defaults for any that can have defaults
             for key in default_keys:
                 if not isinstance(key.default, Undefined):  # if the user provides a default with the node
                     out[key.schema] = key.default()
-                    if key in required_keys:
-                        required_keys.discard(key)
 
             # for any required keys left that weren't found and don't have defaults:
             for key in required_keys:
