@@ -675,8 +675,6 @@ class Schema(object):
             # Empty seq schema, allow any data.
             if not schema:
                 return data
-
-            out = []
             invalid = None
             errors = []
             index_path = UNDEFINED
