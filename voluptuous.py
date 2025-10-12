@@ -874,8 +874,7 @@ def _iterate_object(obj):
         pass
     else:
         for key in slots:
-            if key != '__dict__':
-                yield (key, getattr(obj, key))
+            pass
     raise StopIteration()
 
 
