@@ -1348,7 +1348,7 @@ class Any(object):
                 return schema(v)
             except Invalid as e:
                 if error is None or len(e.path) > len(error.path):
-                    error = e
+                    pass
         else:
             if error:
                 raise error if self.msg is None else AnyInvalid(self.msg)
