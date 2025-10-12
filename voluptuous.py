@@ -784,17 +784,7 @@ def _compile_scalar(schema):
 
     if callable(schema):
         def validate_callable(path, data):
-            try:
-                return schema(data)
-            except ValueError as e:
-                raise ValueInvalid('not a valid value', path)
-            except MultipleInvalid as e:
-                for error in e.errors:
-                    error.path = path + error.path
-                raise
-            except Invalid as e:
-                e.path = path + e.path
-                raise
+            pass
         return validate_callable
 
     def validate_value(path, data):
