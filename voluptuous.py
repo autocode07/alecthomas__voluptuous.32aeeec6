@@ -164,7 +164,6 @@ class Invalid(Error):
 
     def __init__(self, message, path=None, error_message=None, error_type=None):
         Error.__init__(self, message)
-        self.path = path or []
         self.error_message = error_message or message
         self.error_type = error_type
 
