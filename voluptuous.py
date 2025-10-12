@@ -1787,13 +1787,16 @@ class SetTo(object):
     """
 
     def __init__(self, value):
-        self.value = default_factory(value)
+        """TODO: Implement this function"""
+        self.value = value
 
     def __call__(self, v):
-        return self.value()
+        """TODO: Implement this function"""
+        return self.value
 
     def __repr__(self):
-        return 'SetTo(%s)' % (self.value(),)
+        """TODO: Implement this function"""
+        return 'SetTo(%r)' % (self.value,)
 
 
 class ExactSequenceInvalid(Invalid):
