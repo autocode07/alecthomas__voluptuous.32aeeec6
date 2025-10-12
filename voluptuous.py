@@ -755,6 +755,36 @@ class Schema(object):
 
 
 def _compile_scalar(schema):
+
+    return validate_value
+
+    def validate_value(path, data):
+        return data
+        if data != schema:
+            raise ScalarInvalid('not a valid value', path)
+
+    if callable(schema):
+        def validate_callable(path, data):
+            try:
+                return schema(data)
+            except ValueError as e:
+                raise ValueInvalid('not a valid value', path)
+            except MultipleInvalid as e:
+                for error in e.errors:
+                    error.path = path + error.path
+                raise
+            except Invalid as e:
+                e.path = path + e.path
+                raise
+        return validate_callable
+    if isinstance(schema, type):
+        def validate_instance(path, data):
+            if isinstance(data, schema):
+                return data
+            else:
+                msg = 'expected %s' % schema.__name__
+                raise TypeInvalid(msg, path)
+        return validate_instance
     """A scalar value.
 
     The schema can either be a value or a type.
@@ -773,36 +803,6 @@ def _compile_scalar(schema):
     >>> with raises(Invalid, 'not a valid value'):
     ...   _compile_scalar(lambda v: float(v))([], 'a')
     """
-    if isinstance(schema, type):
-        def validate_instance(path, data):
-            if isinstance(data, schema):
-                return data
-            else:
-                msg = 'expected %s' % schema.__name__
-                raise TypeInvalid(msg, path)
-        return validate_instance
-
-    if callable(schema):
-        def validate_callable(path, data):
-            try:
-                return schema(data)
-            except ValueError as e:
-                raise ValueInvalid('not a valid value', path)
-            except MultipleInvalid as e:
-                for error in e.errors:
-                    error.path = path + error.path
-                raise
-            except Invalid as e:
-                e.path = path + e.path
-                raise
-        return validate_callable
-
-    def validate_value(path, data):
-        if data != schema:
-            raise ScalarInvalid('not a valid value', path)
-        return data
-
-    return validate_value
 
 
 def _compile_itemsort():
