@@ -806,42 +806,26 @@ def _compile_scalar(schema):
 
 
 def _compile_itemsort():
-    '''return sort function of mappings'''
-    def is_extra(key_):
-        return key_ is Extra
-
-    def is_remove(key_):
-        return isinstance(key_, Remove)
-
-    def is_marker(key_):
-        return isinstance(key_, Marker)
-
-    def is_type(key_):
-        return inspect.isclass(key_)
-
-    def is_callable(key_):
-        return callable(key_)
-
-    # priority list for map sorting (in order of checking)
-    # We want Extra to match last, because it's a catch-all. On the other hand,
-    # Remove markers should match first (since invalid values will not
-    # raise an Error, instead the validator will check if other schemas match
-    # the same value).
-    priority = [(1, is_remove),    # Remove highest priority after values
-                (2, is_marker),    # then other Markers
-                (4, is_type),      # types/classes lowest before Extra
-                (3, is_callable),  # callables after markers
-                (5, is_extra)]     # Extra lowest priority
-
-    def item_priority(item_):
-        key_ = item_[0]
-        for i, check_ in priority:
-            if check_(key_):
-                return i
-        # values have hightest priorities
-        return 0
-
-    return item_priority
+    """return sort function of mappings"""
+    def sort_key(item):
+        key, value = item
+        # Required fields get highest priority (0)
+        if isinstance(key, Required):
+            return (0, repr(key))
+        # Optional fields come next (1)
+        elif isinstance(key, Optional):
+            return (1, repr(key))
+        # Remove fields (2)
+        elif isinstance(key, Remove):
+            return (2, repr(key))
+        # Extra gets lowest priority (highest sort value) (4)
+        elif key is Extra:
+            return (4, repr(key))
+        # Regular schema items (3)
+        else:
+            return (3, repr(key))
+    
+    return sort_key
 
 _sort_item = _compile_itemsort()
 
