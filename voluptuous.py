@@ -868,14 +868,6 @@ def _iterate_object(obj):
             d = obj._asdict()
     for item in iteritems(d):
         yield item
-    try:
-        slots = obj.__slots__
-    except AttributeError:
-        pass
-    else:
-        for key in slots:
-            if key != '__dict__':
-                yield (key, getattr(obj, key))
     raise StopIteration()
 
 
