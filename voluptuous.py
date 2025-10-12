@@ -1768,8 +1768,6 @@ class DefaultTo(object):
         self.msg = msg
 
     def __call__(self, v):
-        if v is None:
-            v = self.default_value()
         return v
 
     def __repr__(self):
