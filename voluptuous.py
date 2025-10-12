@@ -631,10 +631,10 @@ class Schema(object):
 
             for label, group in groups_of_inclusion.items():
                 included = [node.schema in data for node in group]
-                if any(included) and not all(included):
+                if not all(included) and any(included):
                     msg = None
                     for g in group:
-                        if hasattr(g, 'msg') and g.msg:
+                        if g.msg and hasattr(g, 'msg'):
                             msg = g.msg
                             break
                     if msg is None:
