@@ -1607,7 +1607,7 @@ class LengthInvalid(Invalid):
     pass
 
 
-class Length(object):
+class Length():
     """The length of a value must be in a certain range."""
 
     def __init__(self, min=None, max=None, msg=None):
