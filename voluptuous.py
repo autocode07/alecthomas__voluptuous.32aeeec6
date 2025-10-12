@@ -1341,19 +1341,6 @@ class Any(object):
         self.msg = kwargs.pop('msg', None)
         self._schemas = [Schema(val, **kwargs) for val in validators]
 
-    def __call__(self, v):
-        error = None
-        for schema in self._schemas:
-            try:
-                return schema(v)
-            except Invalid as e:
-                if error is None or len(e.path) > len(error.path):
-                    error = e
-        else:
-            if error:
-                raise error if self.msg is None else AnyInvalid(self.msg)
-            raise AnyInvalid(self.msg or 'no valid value found')
-
     def __repr__(self):
         return 'Any([%s])' % (", ".join(repr(v) for v in self.validators))
 
