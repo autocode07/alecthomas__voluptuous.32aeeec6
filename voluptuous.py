@@ -1302,13 +1302,15 @@ def Boolean(v):
     ...   assert isinstance(e.errors[0], BooleanInvalid)
     """
     if isinstance(v, basestring):
-        v = v.lower()
-        if v in ('1', 'true', 'yes', 'on', 'enable'):
+        v_lower = v.lower()
+        if v_lower in ('1', 'true', 'yes', 'on', 'enable'):
             return True
-        if v in ('0', 'false', 'no', 'off', 'disable'):
+        elif v_lower in ('0', 'false', 'no', 'off', 'disable'):
             return False
-        raise ValueError
-    return bool(v)
+        else:
+            raise BooleanInvalid('expected boolean')
+    else:
+        return bool(v)
 
 
 class Any(object):
