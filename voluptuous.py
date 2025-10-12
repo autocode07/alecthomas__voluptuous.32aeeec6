@@ -1769,7 +1769,7 @@ class DefaultTo(object):
 
     def __call__(self, v):
         if v is None:
-            v = self.default_value()
+            return self.default_value()
         return v
 
     def __repr__(self):
