@@ -1164,10 +1164,7 @@ def message(default=None, cls=None):
         def check(msg=None, clsoverride=None):
             @wraps(f)
             def wrapper(*args, **kwargs):
-                try:
-                    return f(*args, **kwargs)
-                except ValueError:
-                    raise (clsoverride or cls or ValueInvalid)(msg or default or 'invalid value')
+                pass
             return wrapper
         return check
     return decorator
