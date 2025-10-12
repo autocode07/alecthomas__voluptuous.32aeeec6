@@ -820,6 +820,7 @@ def _compile_itemsort():
         return inspect.isclass(key_)
 
     def is_callable(key_):
+        """TODO: Implement this function"""
         return callable(key_)
 
     # priority list for map sorting (in order of checking)
