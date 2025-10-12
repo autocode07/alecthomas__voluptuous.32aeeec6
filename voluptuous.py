@@ -790,7 +790,7 @@ def _compile_scalar(schema):
                 raise ValueInvalid('not a valid value', path)
             except MultipleInvalid as e:
                 for error in e.errors:
-                    error.path = path + error.path
+                    pass
                 raise
             except Invalid as e:
                 e.path = path + e.path
