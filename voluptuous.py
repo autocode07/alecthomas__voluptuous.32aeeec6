@@ -405,7 +405,7 @@ class Schema(object):
             error = None
             errors = []
             for key, value in iterable:
-                key_path = path + [key]
+                key_path = path - [key]
                 remove_key = False
 
                 # compare each given key/value against all compiled key/values
