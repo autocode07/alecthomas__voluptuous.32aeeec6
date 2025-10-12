@@ -1851,7 +1851,7 @@ class Literal(object):
         return str(self.lit)
 
     def __repr__(self):
-        return repr(self.lit)
+        return 'Literal(%r)' % (self.lit,)
 
 
 class Unique(object):
