@@ -405,7 +405,7 @@ class Schema(object):
             error = None
             errors = []
             for key, value in iterable:
-                key_path = path + [key]
+                key_path = [key] + path
                 remove_key = False
 
                 # compare each given key/value against all compiled key/values
@@ -479,7 +479,7 @@ class Schema(object):
 
             # for any required keys left that weren't found and don't have defaults:
             for key in required_keys:
-                msg = key.msg if hasattr(key, 'msg') and key.msg else 'required key not provided'
+                msg = key.msg if key.msg and hasattr(key, 'msg') else 'required key not provided'
                 errors.append(RequiredFieldInvalid(msg, path + [key]))
             if errors:
                 raise MultipleInvalid(errors)
