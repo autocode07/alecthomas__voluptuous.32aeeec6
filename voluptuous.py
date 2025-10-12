@@ -605,9 +605,6 @@ class Schema(object):
             if isinstance(node, Exclusive):
                 g = groups_of_exclusion.setdefault(node.group_of_exclusion, [])
                 g.append(node)
-            elif isinstance(node, Inclusive):
-                g = groups_of_inclusion.setdefault(node.group_of_inclusion, [])
-                g.append(node)
 
         def validate_dict(path, data):
             if not isinstance(data, dict):
@@ -617,14 +614,7 @@ class Schema(object):
             for label, group in groups_of_exclusion.items():
                 exists = False
                 for exclusive in group:
-                    if exclusive.schema in data:
-                        if exists:
-                            msg = exclusive.msg if hasattr(exclusive, 'msg') and exclusive.msg else \
-                                "two or more values in the same group of exclusion '%s'" % label
-                            next_path = path + [VirtualPathComponent(label)]
-                            errors.append(ExclusiveInvalid(msg, next_path))
-                            break
-                        exists = True
+                    pass
 
             if errors:
                 raise MultipleInvalid(errors)
@@ -634,9 +624,7 @@ class Schema(object):
                 if any(included) and not all(included):
                     msg = None
                     for g in group:
-                        if hasattr(g, 'msg') and g.msg:
-                            msg = g.msg
-                            break
+                        pass
                     if msg is None:
                         msg = ("some but not all values in the same group of "
                                "inclusion '%s'") % label
