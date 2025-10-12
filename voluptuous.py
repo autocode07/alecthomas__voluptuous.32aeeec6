@@ -377,115 +377,116 @@ class Schema(object):
 
     def _compile_mapping(self, schema, invalid_msg=None):
         """Create validator for given mapping."""
-        invalid_msg = invalid_msg or 'mapping value'
-
-        # Keys that may be required
-        all_required_keys = set(key for key in schema
-                                if key is not Extra
-                                and ((self.required and not isinstance(key, (Optional, Remove)))
-                                     or isinstance(key, Required)))
-
-        # Keys that may have defaults
-        all_default_keys = set(key for key in schema
-                               if isinstance(key, Required)
-                               or isinstance(key, Optional))
-
-        _compiled_schema = {}
-        for skey, svalue in iteritems(schema):
-            new_key = self._compile(skey)
-            new_value = self._compile(svalue)
-            _compiled_schema[skey] = (new_key, new_value)
-
-        candidates = list(_iterate_mapping_candidates(_compiled_schema))
-
-        def validate_mapping(path, iterable, out):
-            required_keys = all_required_keys.copy()
-            # keeps track of all default keys that haven't been filled
-            default_keys = all_default_keys.copy()
-            error = None
+        # Compile all schema validators
+        compiled = {}
+        required_keys = set()
+        optional_keys = set()
+    
+        for key, value in _iterate_mapping_candidates(schema):
+            compiled_key = self._compile(key)
+            compiled_value = self._compile(value)
+            compiled[key] = (compiled_key, compiled_value)
+        
+            if isinstance(key, Required):
+                required_keys.add(key)
+            elif isinstance(key, Optional):
+                optional_keys.add(key)
+    
+        def validate_mapping(path, data_items, out):
+            # Convert data_items to dict for easier processing
+            if hasattr(data_items, 'items'):
+                data = dict(data_items)
+            else:
+                data = dict(data_items)
+        
             errors = []
-            for key, value in iterable:
-                key_path = path + [key]
-                remove_key = False
-
-                # compare each given key/value against all compiled key/values
-                # schema key, (compiled key, compiled value)
-                for skey, (ckey, cvalue) in candidates:
+            key_path = path[:]
+        
+            # Track which keys have been processed
+            processed_keys = set()
+        
+            # Process each item in the data
+            for data_key, data_value in data.items():
+                key_path = path + [data_key]
+                found_match = False
+            
+                # Try to match against schema keys
+                for schema_key, (compiled_key, compiled_value) in compiled.items():
                     try:
-                        new_key = ckey(key_path, key)
-                    except Invalid as e:
-                        if len(e.path) > len(key_path):
-                            raise
-                        if not error or len(e.path) > len(error.path):
-                            error = e
-                        continue
-                    # Backtracking is not performed once a key is selected, so if
-                    # the value is invalid we immediately throw an exception.
-                    exception_errors = []
-                    # check if the key is marked for removal
-                    is_remove = new_key is Remove
-                    try:
-                        cval = cvalue(key_path, value)
-                        # include if it's not marked for removal
-                        if not is_remove:
-                            out[new_key] = cval
+                        # Try to validate the key
+                        validated_key = compiled_key([], data_key)
+                    
+                        # If key validation succeeds, validate the value
+                        if isinstance(schema_key, Remove):
+                            # Remove keys should not appear in output
+                            validated_value = compiled_value(key_path, data_value)
+                            found_match = True
+                            processed_keys.add(schema_key)
+                            break
                         else:
-                            remove_key = True
-                            continue
-                    except MultipleInvalid as e:
-                        exception_errors.extend(e.errors)
-                    except Invalid as e:
-                        exception_errors.append(e)
-
-                    if exception_errors:
-                        if is_remove or remove_key:
-                            continue
-                        for err in exception_errors:
-                            if len(err.path) > len(key_path):
-                                errors.append(err)
+                            validated_value = compiled_value(key_path, data_value)
+                        
+                            # Determine output key
+                            if hasattr(schema_key, 'schema'):
+                                out_key = schema_key.schema
                             else:
-                                err.error_type = invalid_msg
-                                errors.append(err)
-                        # If there is a validation error for a required
-                        # key, this means that the key was provided.
-                        # Discard the required key so it does not
-                        # create an additional, noisy exception.
-                        required_keys.discard(skey)
-                        break
-
-                    # Key and value okay, mark any Required() fields as found.
-                    required_keys.discard(skey)
-
-                    # No need for a default if it was filled
-                    default_keys.discard(skey)
-
-                    break
-                else:
-                    if remove_key:
-                        # remove key
+                                out_key = validated_key
+                            
+                            out[out_key] = validated_value
+                            found_match = True
+                            processed_keys.add(schema_key)
+                            break
+                        
+                    except Invalid:
                         continue
+            
+                # Handle unmatched keys based on extra setting
+                if not found_match:
+                    if self.extra == PREVENT_EXTRA:
+                        msg = 'extra keys not allowed'
+                        errors.append(Invalid(msg, path + [data_key]))
                     elif self.extra == ALLOW_EXTRA:
-                        out[key] = value
-                    elif self.extra != REMOVE_EXTRA:
-                        errors.append(Invalid('extra keys not allowed', key_path))
-                    # else REMOVE_EXTRA: ignore the key so it's removed from output
-
-            # set defaults for any that can have defaults
-            for key in default_keys:
-                if not isinstance(key.default, Undefined):  # if the user provides a default with the node
-                    out[key.schema] = key.default()
-                    if key in required_keys:
-                        required_keys.discard(key)
-
-            # for any required keys left that weren't found and don't have defaults:
-            for key in required_keys:
-                msg = key.msg if hasattr(key, 'msg') and key.msg else 'required key not provided'
-                errors.append(RequiredFieldInvalid(msg, path + [key]))
+                        out[data_key] = data_value
+                    # REMOVE_EXTRA: do nothing, key is ignored
+        
+            # Check for missing required keys and apply defaults
+            for schema_key in compiled.keys():
+                if schema_key not in processed_keys:
+                    if isinstance(schema_key, Required):
+                        if hasattr(schema_key, 'default') and schema_key.default is not UNDEFINED:
+                            # Apply default value
+                            out_key = schema_key.schema if hasattr(schema_key, 'schema') else schema_key
+                            out[out_key] = schema_key.default()
+                        else:
+                            # Missing required key
+                            msg = schema_key.msg if hasattr(schema_key, 'msg') and schema_key.msg else 'required key not provided'
+                            key_name = schema_key.schema if hasattr(schema_key, 'schema') else schema_key
+                            errors.append(RequiredFieldInvalid(msg, path + [key_name]))
+                        
+                    elif isinstance(schema_key, Optional):
+                        if hasattr(schema_key, 'default') and schema_key.default is not UNDEFINED:
+                            # Apply default value for optional key
+                            out_key = schema_key.schema if hasattr(schema_key, 'schema') else schema_key
+                            out[out_key] = schema_key.default()
+                        
+                    elif self.required and not isinstance(schema_key, (Optional, Remove)) and schema_key is not Extra:
+                        # Schema is required but key is missing
+                        try:
+                            # Try to validate None to see if it's acceptable
+                            compiled_key, compiled_value = compiled[schema_key]
+                            compiled_key([], schema_key)  # Validate the key itself
+                            # If we get here, the key should be present
+                            msg = 'required key not provided'
+                            errors.append(RequiredFieldInvalid(msg, path + [schema_key]))
+                        except Invalid:
+                            # Key validation failed, which is expected for missing keys
+                            pass
+        
             if errors:
                 raise MultipleInvalid(errors)
-
+            
             return out
-
+    
         return validate_mapping
 
     def _compile_object(self, schema):
