@@ -1496,13 +1496,17 @@ def IsFile(v):
 
 @message('not a directory', cls=DirInvalid)
 @truth
-def IsDir(v):
-    """Verify the directory exists.
+@message('not a file', cls=FileInvalid)
+@truth
+def IsFile(v):
+    """Verify the file exists.
 
-    >>> IsDir()('/')
-    '/'
+    >>> os.path.basename(IsFile()(__file__)).startswith('voluptuous.py')
+    True
+    >>> with raises(FileInvalid, 'not a file'):
+    ...   IsFile()("random_filename_goes_here.py")
     """
-    return os.path.isdir(v)
+    return os.path.isfile(v)
 
 
 @message('path does not exist', cls=PathInvalid)
