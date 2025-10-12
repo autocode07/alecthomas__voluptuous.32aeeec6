@@ -1624,9 +1624,6 @@ class Length(object):
                 self.msg or 'length of value must be at most %s' % self.max)
         return v
 
-    def __repr__(self):
-        return 'Length(min=%s, max=%s)' % (self.min, self.max)
-
 
 class DatetimeInvalid(Invalid):
     """The value is not a formatted datetime string."""
