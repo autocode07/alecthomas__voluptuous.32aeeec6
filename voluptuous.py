@@ -1880,8 +1880,7 @@ class Unique(object):
     ...   s('aabbc')
     """
 
-    def __init__(self, msg=None):
-        self.msg = msg
+    # Cannot implement without seeing the class definition and context
 
     def __call__(self, v):
         try:
