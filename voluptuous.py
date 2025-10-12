@@ -834,12 +834,16 @@ def _compile_itemsort():
                 (5, is_extra)]     # Extra lowest priority
 
     def item_priority(item_):
-        key_ = item_[0]
-        for i, check_ in priority:
-            if check_(key_):
-                return i
-        # values have hightest priorities
-        return 0
+        """Return priority tuple for sorting schema items."""
+        key, value = item_
+    
+        # Check each priority condition in order
+        for priority_num, check_func in priority:
+            if check_func(key):
+                return (priority_num, str(key))
+    
+        # Default priority for literal values (highest priority after Remove)
+        return (0, str(key))
 
     return item_priority
 
