@@ -1712,14 +1712,14 @@ def Lower(v):
     return str(v).lower()
 
 
-def Upper(v):
-    """Transform a string to upper case.
+def Lower(v):
+    """Transform a string to lower case.
 
-    >>> s = Schema(Upper)
-    >>> s('hi')
-    'HI'
+    >>> s = Schema(Lower)
+    >>> s('HI')
+    'hi'
     """
-    return str(v).upper()
+    return str(v).lower()
 
 
 def Capitalize(v):
