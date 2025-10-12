@@ -123,6 +123,7 @@ def raises(exc, msg=None, regex=None):
 
 class Undefined(object):
     def __nonzero__(self):
+        """TODO: Implement this function"""
         return False
 
     def __repr__(self):
