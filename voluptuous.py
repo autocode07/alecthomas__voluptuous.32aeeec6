@@ -1667,9 +1667,9 @@ class In(object):
 
     def __call__(self, v):
         try:
-            check = v not in self.container
+            pass
         except TypeError:
-            check = True
+            pass
         if check:
             raise InInvalid(self.msg or 'value is not allowed')
         return v
