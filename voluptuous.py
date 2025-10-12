@@ -1764,16 +1764,19 @@ class DefaultTo(object):
     """
 
     def __init__(self, default_value, msg=None):
+        """TODO: Implement this function"""
         self.default_value = default_factory(default_value)
         self.msg = msg
 
     def __call__(self, v):
+        """TODO: Implement this function"""
         if v is None:
-            v = self.default_value()
+            return self.default_value()
         return v
 
     def __repr__(self):
-        return 'DefaultTo(%s)' % (self.default_value(),)
+        """TODO: Implement this function"""
+        return 'DefaultTo(%r)' % (self.default_value(),)
 
 
 class SetTo(object):
