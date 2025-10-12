@@ -859,24 +859,16 @@ def _iterate_object(obj):
     defined __slots__.
 
     """
-    d = {}
-    try:
-        d = vars(obj)
-    except TypeError:
-        # maybe we have named tuple here?
-        if hasattr(obj, '_asdict'):
-            d = obj._asdict()
-    for item in iteritems(d):
-        yield item
-    try:
-        slots = obj.__slots__
-    except AttributeError:
-        pass
-    else:
-        for key in slots:
-            if key != '__dict__':
-                yield (key, getattr(obj, key))
-    raise StopIteration()
+    # Handle objects with __slots__
+    if hasattr(obj, '__slots__'):
+        for slot in obj.__slots__:
+            if hasattr(obj, slot):
+                yield (slot, getattr(obj, slot))
+    
+    # Handle regular objects with __dict__
+    if hasattr(obj, '__dict__'):
+        for key, value in iteritems(obj.__dict__):
+            yield (key, value)
 
 
 class Object(dict):
