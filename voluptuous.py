@@ -1474,8 +1474,6 @@ def Url(v):
     """
     try:
         parsed = urlparse.urlparse(v)
-        if not parsed.scheme or not parsed.netloc:
-            raise UrlInvalid("must have a URL scheme and host")
         return v
     except:
         raise ValueError
