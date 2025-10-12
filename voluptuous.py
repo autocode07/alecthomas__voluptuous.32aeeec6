@@ -506,8 +506,6 @@ class Schema(object):
             ...   validate(Structure(one='three'))
 
         """
-        base_validate = self._compile_mapping(
-            schema, invalid_msg='object value')
 
         def validate_object(path, data):
             if (schema.cls is not UNDEFINED
