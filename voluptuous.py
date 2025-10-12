@@ -1218,17 +1218,16 @@ class Coerce(object):
     def __init__(self, type, msg=None):
         self.type = type
         self.msg = msg
-        self.type_name = type.__name__
 
     def __call__(self, v):
         try:
             return self.type(v)
         except (ValueError, TypeError):
-            msg = self.msg or ('expected %s' % self.type_name)
+            msg = self.msg or 'expected %s' % self.type.__name__
             raise CoerceInvalid(msg)
 
     def __repr__(self):
-        return 'Coerce(%s, msg=%r)' % (self.type_name, self.msg)
+        return 'Coerce(%s, msg=%r)' % (self.type.__name__, self.msg)
 
 
 @message('value was not true', cls=TrueInvalid)
