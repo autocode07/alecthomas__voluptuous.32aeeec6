@@ -1187,10 +1187,8 @@ def truth(f):
     """
     @wraps(f)
     def check(v):
-        t = f(v)
-        if not t:
-            raise ValueError
-        return v
+        """TODO: Implement this function"""
+        pass
     return check
 
 
