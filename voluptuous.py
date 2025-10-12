@@ -891,26 +891,25 @@ class Marker(object):
     """Mark nodes for special treatment."""
 
     def __init__(self, schema, msg=None):
+        """Initialize the marker with a schema and optional message."""
         self.schema = schema
-        self._schema = Schema(schema)
         self.msg = msg
 
     def __call__(self, v):
-        try:
-            return self._schema(v)
-        except Invalid as e:
-            if not self.msg or len(e.path) > 1:
-                raise
-            raise Invalid(self.msg)
+        """Validate the value using the schema."""
+        return Schema(self.schema)(v)
 
     def __str__(self):
+        """Return string representation of the schema."""
         return str(self.schema)
 
     def __repr__(self):
-        return repr(self.schema)
+        """Return detailed representation of the marker."""
+        return '%s(%r, msg=%r)' % (self.__class__.__name__, self.schema, self.msg)
 
     def __lt__(self, other):
-        return self.schema < other.schema
+        """Compare markers based on their schemas."""
+        return str(self.schema) < str(other.schema if hasattr(other, 'schema') else other)
 
 
 class Optional(Marker):
