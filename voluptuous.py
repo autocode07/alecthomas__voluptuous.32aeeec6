@@ -678,7 +678,6 @@ class Schema(object):
 
             out = []
             invalid = None
-            errors = []
             index_path = UNDEFINED
             for i, value in enumerate(data):
                 index_path = path + [i]
@@ -692,7 +691,6 @@ class Schema(object):
                     except Invalid as e:
                         if len(e.path) > len(index_path):
                             raise
-                        invalid = e
                 else:
                     errors.append(invalid)
             if errors:
