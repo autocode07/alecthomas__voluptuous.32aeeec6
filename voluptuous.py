@@ -743,15 +743,21 @@ class Schema(object):
         :param required: if set, overrides `required` of this `Schema`
         :param extra: if set, overrides `extra` of this `Schema`
         """
-
-        assert type(self.schema) == dict and type(schema) == dict, 'Both schemas must be dictionary-based'
-
-        result = self.schema.copy()
-        result.update(schema)
-
-        result_required = (required if required is not None else self.required)
-        result_extra = (extra if extra is not None else self.extra)
-        return Schema(result, required=result_required, extra=result_extra)
+        if not isinstance(self.schema, dict):
+            raise SchemaError('Base schema must be a dictionary')
+        if not isinstance(schema, dict):
+            raise SchemaError('Extension schema must be a dictionary')
+    
+        # Create a new merged schema dictionary
+        merged_schema = self.schema.copy()
+        merged_schema.update(schema)
+    
+        # Use provided parameters or inherit from current schema
+        new_required = required if required is not None else self.required
+        new_extra = extra if extra is not None else self.extra
+    
+        # Return new Schema instance with merged schema
+        return Schema(merged_schema, required=new_required, extra=new_extra)
 
 
 def _compile_scalar(schema):
