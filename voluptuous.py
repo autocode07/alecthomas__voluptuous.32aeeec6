@@ -424,18 +424,6 @@ class Schema(object):
                     exception_errors = []
                     # check if the key is marked for removal
                     is_remove = new_key is Remove
-                    try:
-                        cval = cvalue(key_path, value)
-                        # include if it's not marked for removal
-                        if not is_remove:
-                            out[new_key] = cval
-                        else:
-                            remove_key = True
-                            continue
-                    except MultipleInvalid as e:
-                        exception_errors.extend(e.errors)
-                    except Invalid as e:
-                        exception_errors.append(e)
 
                     if exception_errors:
                         if is_remove or remove_key:
