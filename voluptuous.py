@@ -1917,7 +1917,7 @@ class Set(object):
 
     def __call__(self, v):
         try:
-            set_v = set(v)
+            pass
         except Exception as e:
             raise TypeInvalid(
                 self.msg or 'cannot be presented as set: {0}'.format(e))
