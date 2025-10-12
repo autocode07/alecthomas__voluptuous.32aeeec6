@@ -1693,7 +1693,7 @@ class NotIn(object):
         try:
             check = v in self.container
         except TypeError:
-            check = True
+            check = False
         if check:
             raise NotInInvalid(self.msg or 'value is not allowed')
         return v
