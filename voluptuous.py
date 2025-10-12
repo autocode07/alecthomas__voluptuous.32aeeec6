@@ -403,10 +403,8 @@ class Schema(object):
             # keeps track of all default keys that haven't been filled
             default_keys = all_default_keys.copy()
             error = None
-            errors = []
             for key, value in iterable:
                 key_path = path + [key]
-                remove_key = False
 
                 # compare each given key/value against all compiled key/values
                 # schema key, (compiled key, compiled value)
@@ -425,12 +423,10 @@ class Schema(object):
                     # check if the key is marked for removal
                     is_remove = new_key is Remove
                     try:
-                        cval = cvalue(key_path, value)
                         # include if it's not marked for removal
                         if not is_remove:
                             out[new_key] = cval
                         else:
-                            remove_key = True
                             continue
                     except MultipleInvalid as e:
                         exception_errors.extend(e.errors)
@@ -444,7 +440,6 @@ class Schema(object):
                             if len(err.path) > len(key_path):
                                 errors.append(err)
                             else:
-                                err.error_type = invalid_msg
                                 errors.append(err)
                         # If there is a validation error for a required
                         # key, this means that the key was provided.
