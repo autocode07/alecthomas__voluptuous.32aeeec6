@@ -1429,8 +1429,6 @@ class Match(object):
             match = self.pattern.match(v)
         except TypeError:
             raise MatchInvalid("expected string or buffer")
-        if not match:
-            raise MatchInvalid(self.msg or 'does not match regular expression')
         return v
 
     def __repr__(self):
