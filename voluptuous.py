@@ -506,18 +506,36 @@ class Schema(object):
             ...   validate(Structure(one='three'))
 
         """
-        base_validate = self._compile_mapping(
-            schema, invalid_msg='object value')
-
+        base_validate = self._compile_mapping(schema, invalid_msg='object value')
+    
         def validate_object(path, data):
-            if (schema.cls is not UNDEFINED
-                    and not isinstance(data, schema.cls)):
-                raise ObjectInvalid('expected a {0!r}'.format(schema.cls), path)
-            iterable = _iterate_object(data)
-            iterable = ifilter(lambda item: item[1] is not None, iterable)
-            out = base_validate(path, iterable, {})
-            return type(data)(**out)
-
+            if schema.cls is not UNDEFINED:
+                if not isinstance(data, schema.cls):
+                    raise ObjectInvalid('expected a %s' % schema.cls.__name__, path)
+        
+            # Convert object to iterable of (key, value) pairs
+            try:
+                iterable = _iterate_object(data)
+            except StopIteration:
+                iterable = []
+        
+            out = {}
+            result = base_validate(path, iterable, out)
+        
+            if schema.cls is not UNDEFINED:
+                # Create new instance of the expected class
+                new_object = schema.cls()
+                # Set attributes on the new object
+                for key, value in result.items():
+                    setattr(new_object, key, value)
+                return new_object
+            else:
+                # Return a generic object with the validated attributes
+                new_object = type(data)()
+                for key, value in result.items():
+                    setattr(new_object, key, value)
+                return new_object
+    
         return validate_object
 
     def _compile_dict(self, schema):
