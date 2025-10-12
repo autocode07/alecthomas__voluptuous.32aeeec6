@@ -774,35 +774,26 @@ def _compile_scalar(schema):
     ...   _compile_scalar(lambda v: float(v))([], 'a')
     """
     if isinstance(schema, type):
-        def validate_instance(path, data):
-            if isinstance(data, schema):
-                return data
+        def validate_type(path, value):
+            if isinstance(value, schema):
+                return value
             else:
-                msg = 'expected %s' % schema.__name__
-                raise TypeInvalid(msg, path)
-        return validate_instance
-
-    if callable(schema):
-        def validate_callable(path, data):
+                raise TypeInvalid('expected %s' % schema.__name__, path)
+        return validate_type
+    elif callable(schema):
+        def validate_callable(path, value):
             try:
-                return schema(data)
-            except ValueError as e:
+                return schema(value)
+            except ValueError:
                 raise ValueInvalid('not a valid value', path)
-            except MultipleInvalid as e:
-                for error in e.errors:
-                    error.path = path + error.path
-                raise
-            except Invalid as e:
-                e.path = path + e.path
-                raise
         return validate_callable
-
-    def validate_value(path, data):
-        if data != schema:
-            raise ScalarInvalid('not a valid value', path)
-        return data
-
-    return validate_value
+    else:
+        def validate_value(path, value):
+            if value == schema:
+                return value
+            else:
+                raise ScalarInvalid('not a valid value', path)
+        return validate_value
 
 
 def _compile_itemsort():
