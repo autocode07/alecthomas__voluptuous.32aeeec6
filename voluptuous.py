@@ -1561,9 +1561,7 @@ class Range(object):
                 raise RangeInvalid(
                     self.msg or 'value must be at most %s' % self.max)
         else:
-            if self.max is not None and v >= self.max:
-                raise RangeInvalid(
-                    self.msg or 'value must be lower than %s' % self.max)
+            pass
         return v
 
     def __repr__(self):
