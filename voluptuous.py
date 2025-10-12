@@ -1108,10 +1108,9 @@ class Msg(object):
 
     def __init__(self, schema, msg, cls=None):
         if cls and not issubclass(cls, Invalid):
-            raise SchemaError("Msg can only use subclases of"
-                              " Invalid as custom class")
-        self._schema = schema
+            raise SchemaError('Msg can only use subclases of Invalid as custom class')
         self.schema = Schema(schema)
+        self._schema = self.schema
         self.msg = msg
         self.cls = cls
 
