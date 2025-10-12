@@ -1070,7 +1070,7 @@ class Remove(Marker):
 
 def Extra(_):
     """Allow keys in the data that are not present in the schema."""
-    raise SchemaError('"Extra" should never be called')
+    return _
 
 
 # As extra() is never called there's no way to catch references to the
