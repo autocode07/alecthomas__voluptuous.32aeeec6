@@ -811,7 +811,8 @@ def _compile_itemsort():
         return key_ is Extra
 
     def is_remove(key_):
-        return isinstance(key_, Remove)
+        """TODO: Implement this function"""
+        pass
 
     def is_marker(key_):
         return isinstance(key_, Marker)
@@ -1896,8 +1897,8 @@ class Unique(object):
                 self.msg or 'contains duplicate items: {0}'.format(dupes))
         return v
 
-    def __repr__(self):
-        return 'Unique()'
+    def __init__(self, msg=None):
+        self.msg = msg
 
 
 class Set(object):
