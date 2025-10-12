@@ -1610,11 +1610,6 @@ class LengthInvalid(Invalid):
 class Length(object):
     """The length of a value must be in a certain range."""
 
-    def __init__(self, min=None, max=None, msg=None):
-        self.min = min
-        self.max = max
-        self.msg = msg
-
     def __call__(self, v):
         if self.min is not None and len(v) < self.min:
             raise LengthInvalid(
@@ -1623,6 +1618,11 @@ class Length(object):
             raise LengthInvalid(
                 self.msg or 'length of value must be at most %s' % self.max)
         return v
+
+    def __init__(self, min=None, max=None, msg=None):
+        self.min = min
+        self.max = max
+        self.msg = msg
 
     def __repr__(self):
         return 'Length(min=%s, max=%s)' % (self.min, self.max)
