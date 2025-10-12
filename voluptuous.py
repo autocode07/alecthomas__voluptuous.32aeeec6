@@ -1185,13 +1185,12 @@ def truth(f):
         >>> with raises(MultipleInvalid, 'not a valid value'):
         ...   validate('/notavaliddir')
     """
-    @wraps(f)
-    def check(v):
-        t = f(v)
-        if not t:
-            raise ValueError
-        return v
-    return check
+    def validator(v):
+        if f(v):
+            return v
+        else:
+            raise Invalid('not a valid value')
+    return validator
 
 
 class Coerce(object):
