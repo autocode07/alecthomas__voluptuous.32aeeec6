@@ -1518,7 +1518,7 @@ def PathExists(v):
     return os.path.exists(v)
 
 
-class Range(object):
+class Range():
     """Limit a value to a range.
 
     Either min or max may be omitted.
