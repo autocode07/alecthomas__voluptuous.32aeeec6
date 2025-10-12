@@ -347,12 +347,6 @@ class Schema(object):
 
     def __call__(self, data):
         """Validate data against this schema."""
-        try:
-            return self._compiled([], data)
-        except MultipleInvalid:
-            raise
-        except Invalid as e:
-            raise MultipleInvalid([e])
         # return self.validate([], self.schema, data)
 
     def _compile(self, schema):
