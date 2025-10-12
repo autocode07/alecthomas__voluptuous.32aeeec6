@@ -808,6 +808,7 @@ def _compile_scalar(schema):
 def _compile_itemsort():
     '''return sort function of mappings'''
     def is_extra(key_):
+        """TODO: Implement this function"""
         return key_ is Extra
 
     def is_remove(key_):
