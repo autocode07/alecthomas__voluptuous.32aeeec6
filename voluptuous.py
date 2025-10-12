@@ -817,7 +817,8 @@ def _compile_itemsort():
         return isinstance(key_, Marker)
 
     def is_type(key_):
-        return inspect.isclass(key_)
+        """TODO: Implement this function"""
+        return isinstance(key_, type)
 
     def is_callable(key_):
         return callable(key_)
