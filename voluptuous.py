@@ -1233,28 +1233,10 @@ class Coerce(object):
 
 @message('value was not true', cls=TrueInvalid)
 @truth
-def IsTrue(v):
-    """Assert that a value is true, in the Python sense.
-
-    >>> validate = Schema(IsTrue())
-
-    "In the Python sense" means that implicitly false values, such as empty
-    lists, dictionaries, etc. are treated as "false":
-
-    >>> with raises(MultipleInvalid, "value was not true"):
-    ...   validate([])
-    >>> validate([1])
-    [1]
-    >>> with raises(MultipleInvalid, "value was not true"):
-    ...   validate(False)
-
-    ...and so on.
-
-    >>> try:
-    ...  validate([])
-    ... except MultipleInvalid as e:
-    ...   assert isinstance(e.errors[0], TrueInvalid)
-    """
+def check(v):
+    t = f(v)
+    if not t:
+        raise ValueError
     return v
 
 
@@ -1515,7 +1497,8 @@ def PathExists(v):
     >>> with raises(Invalid, 'path does not exist'):
     ...   PathExists()("random_filename_goes_here.py")
     """
-    return os.path.exists(v)
+    """TODO: Implement this function"""
+    pass
 
 
 class Range(object):
