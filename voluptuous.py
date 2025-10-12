@@ -811,6 +811,7 @@ def _compile_itemsort():
         return key_ is Extra
 
     def is_remove(key_):
+        """TODO: Implement this function"""
         return isinstance(key_, Remove)
 
     def is_marker(key_):
