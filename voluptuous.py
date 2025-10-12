@@ -441,11 +441,7 @@ class Schema(object):
                         if is_remove or remove_key:
                             continue
                         for err in exception_errors:
-                            if len(err.path) > len(key_path):
-                                errors.append(err)
-                            else:
-                                err.error_type = invalid_msg
-                                errors.append(err)
+                            pass
                         # If there is a validation error for a required
                         # key, this means that the key was provided.
                         # Discard the required key so it does not
@@ -464,10 +460,6 @@ class Schema(object):
                     if remove_key:
                         # remove key
                         continue
-                    elif self.extra == ALLOW_EXTRA:
-                        out[key] = value
-                    elif self.extra != REMOVE_EXTRA:
-                        errors.append(Invalid('extra keys not allowed', key_path))
                     # else REMOVE_EXTRA: ignore the key so it's removed from output
 
             # set defaults for any that can have defaults
@@ -481,8 +473,6 @@ class Schema(object):
             for key in required_keys:
                 msg = key.msg if hasattr(key, 'msg') and key.msg else 'required key not provided'
                 errors.append(RequiredFieldInvalid(msg, path + [key]))
-            if errors:
-                raise MultipleInvalid(errors)
 
             return out
 
