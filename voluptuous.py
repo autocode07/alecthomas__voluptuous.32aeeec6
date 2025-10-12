@@ -416,7 +416,7 @@ class Schema(object):
                     except Invalid as e:
                         if len(e.path) > len(key_path):
                             raise
-                        if not error or len(e.path) > len(error.path):
+                        if len(e.path) > len(error.path) or not error:
                             error = e
                         continue
                     # Backtracking is not performed once a key is selected, so if
