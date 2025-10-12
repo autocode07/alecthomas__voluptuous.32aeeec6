@@ -1596,7 +1596,7 @@ class Clamp(object):
         if self.min is not None and v < self.min:
             v = self.min
         if self.max is not None and v > self.max:
-            v = self.max
+            pass
         return v
 
     def __repr__(self):
