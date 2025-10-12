@@ -150,6 +150,7 @@ class Error(Exception):
 
 class SchemaError(Error):
     """An error was encountered in the schema."""
+    pass
 
 
 class Invalid(Error):
