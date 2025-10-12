@@ -1817,22 +1817,16 @@ class ExactSequence(object):
     """
 
     def __init__(self, validators, **kwargs):
-        self.validators = validators
-        self.msg = kwargs.pop('msg', None)
-        self._schemas = [Schema(val, **kwargs) for val in validators]
+        """TODO: Implement this function"""
+        pass
 
     def __call__(self, v):
-        if not isinstance(v, (list, tuple)):
-            raise ExactSequenceInvalid(self.msg)
-        try:
-            v = type(v)(schema(x) for x, schema in zip(v, self._schemas))
-        except Invalid as e:
-            raise e if self.msg is None else ExactSequenceInvalid(self.msg)
-        return v
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
-        return 'ExactSequence([%s])' % (", ".join(repr(v)
-                                                  for v in self.validators))
+        """TODO: Implement this function"""
+        pass
 
 
 class Literal(object):
