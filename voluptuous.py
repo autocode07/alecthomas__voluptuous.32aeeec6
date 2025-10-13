@@ -1539,8 +1539,9 @@ class Range(object):
     ...   Schema(Range(max=10, max_included=False))(20)
     """
 
-    def __init__(self, min=None, max=None, min_included=True,
-                 max_included=True, msg=None):
+    def __init__(self, min=None, max=None, min_included=True, max_included=True,
+        msg=None):
+        """TODO: Implement this function"""
         self.min = min
         self.max = max
         self.min_included = min_included
