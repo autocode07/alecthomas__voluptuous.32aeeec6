@@ -1611,21 +1611,40 @@ class Length(object):
     """The length of a value must be in a certain range."""
 
     def __init__(self, min=None, max=None, msg=None):
+        """TODO: Implement this function"""
         self.min = min
         self.max = max
         self.msg = msg
 
     def __call__(self, v):
-        if self.min is not None and len(v) < self.min:
-            raise LengthInvalid(
-                self.msg or 'length of value must be at least %s' % self.min)
-        if self.max is not None and len(v) > self.max:
-            raise LengthInvalid(
-                self.msg or 'length of value must be at most %s' % self.max)
+        """TODO: Implement this function"""
+        length = len(v)
+        
+        if self.min is not None and length < self.min:
+            if self.msg:
+                raise ValueError(self.msg)
+            else:
+                raise ValueError(f"Length must be at least {self.min}")
+        
+        if self.max is not None and length > self.max:
+            if self.msg:
+                raise ValueError(self.msg)
+            else:
+                raise ValueError(f"Length must be at most {self.max}")
+        
         return v
 
     def __repr__(self):
-        return 'Length(min=%s, max=%s)' % (self.min, self.max)
+        """TODO: Implement this function"""
+        parts = []
+        if self.min is not None:
+            parts.append(f"min={self.min}")
+        if self.max is not None:
+            parts.append(f"max={self.max}")
+        if self.msg is not None:
+            parts.append(f"msg={self.msg!r}")
+        
+        return f"Length({', '.join(parts)})"
 
 
 class DatetimeInvalid(Invalid):
