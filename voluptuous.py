@@ -907,7 +907,8 @@ class Marker(object):
         return str(self.schema)
 
     def __repr__(self):
-        return repr(self.schema)
+        """TODO: Implement this function"""
+        pass
 
     def __lt__(self, other):
         return self.schema < other.schema
@@ -1773,7 +1774,8 @@ class DefaultTo(object):
         return v
 
     def __repr__(self):
-        return 'DefaultTo(%s)' % (self.default_value(),)
+        """TODO: Implement this function"""
+        pass
 
 
 class SetTo(object):
