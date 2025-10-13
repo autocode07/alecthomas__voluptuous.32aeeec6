@@ -245,6 +245,7 @@ class ScalarInvalid(Invalid):
 
 class CoerceInvalid(Invalid):
     """Impossible to coerce value to type."""
+    pass
 
 
 class AnyInvalid(Invalid):
