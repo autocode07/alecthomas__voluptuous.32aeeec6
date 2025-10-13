@@ -166,7 +166,6 @@ class Invalid(Error):
         Error.__init__(self, message)
         self.path = path or []
         self.error_message = error_message or message
-        self.error_type = error_type
 
     @property
     def msg(self):
