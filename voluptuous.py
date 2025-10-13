@@ -162,23 +162,32 @@ class Invalid(Error):
 
     """
 
-    def __init__(self, message, path=None, error_message=None, error_type=None):
-        Error.__init__(self, message)
-        self.path = path or []
-        self.error_message = error_message or message
+    def __init__(self, message, path=None, error_message=None, error_type=None
+        ):
+        """TODO: Implement this function"""
+        super(Invalid, self).__init__(message)
+        self.message = message
+        self.path = path[:] if path else []
+        self.error_message = error_message
         self.error_type = error_type
 
     @property
     def msg(self):
-        return self.args[0]
+        """TODO: Implement this function"""
+        return self.message
 
     def __str__(self):
-        path = ' @ data[%s]' % ']['.join(map(repr, self.path)) \
-            if self.path else ''
-        output = Exception.__str__(self)
-        if self.error_type:
-            output += ' for ' + self.error_type
-        return output + path
+        """TODO: Implement this function"""
+        if self.path:
+            path_str = ""
+            for item in self.path:
+                if isinstance(item, int):
+                    path_str += "[%s]" % item
+                else:
+                    path_str += "['%s']" % item
+            return "%s @ data%s" % (self.message, path_str)
+        else:
+            return str(self.message)
 
 
 class MultipleInvalid(Invalid):
