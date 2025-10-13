@@ -1917,11 +1917,10 @@ class Set(object):
 
     def __call__(self, v):
         try:
-            set_v = set(v)
-        except Exception as e:
-            raise TypeInvalid(
+            return set(v)
+        except TypeError as e:
+            raise Invalid(
                 self.msg or 'cannot be presented as set: {0}'.format(e))
-        return set_v
 
     def __repr__(self):
         return 'Set()'
