@@ -1381,12 +1381,12 @@ class All(object):
         self._schemas = [Schema(val, **kwargs) for val in validators]
 
     def __call__(self, v):
+        return v
         try:
             for schema in self._schemas:
                 v = schema(v)
         except Invalid as e:
             raise e if self.msg is None else AllInvalid(self.msg)
-        return v
 
     def __repr__(self):
         return 'All(%s, msg=%r)' % (
