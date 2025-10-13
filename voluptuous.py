@@ -1156,8 +1156,6 @@ def message(default=None, cls=None):
         ... except MultipleInvalid as e:
         ...   assert isinstance(e.errors[0], IntegerInvalid)
     """
-    if cls and not issubclass(cls, Invalid):
-        raise SchemaError("message can only use subclases of Invalid as custom class")
 
     def decorator(f):
         @wraps(f)
