@@ -1350,8 +1350,6 @@ class Any(object):
                 if error is None or len(e.path) > len(error.path):
                     error = e
         else:
-            if error:
-                raise error if self.msg is None else AnyInvalid(self.msg)
             raise AnyInvalid(self.msg or 'no valid value found')
 
     def __repr__(self):
