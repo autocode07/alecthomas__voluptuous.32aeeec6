@@ -1787,7 +1787,8 @@ class SetTo(object):
     """
 
     def __init__(self, value):
-        self.value = default_factory(value)
+        """TODO: Implement this function"""
+        pass
 
     def __call__(self, v):
         return self.value()
