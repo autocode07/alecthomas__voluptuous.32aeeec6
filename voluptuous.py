@@ -269,6 +269,7 @@ class TrueInvalid(Invalid):
 
 class FalseInvalid(Invalid):
     """The value is not False."""
+    pass
 
 
 class BooleanInvalid(Invalid):
