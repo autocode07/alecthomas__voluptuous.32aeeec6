@@ -1426,11 +1426,10 @@ class Match(object):
 
     def __call__(self, v):
         try:
-            match = self.pattern.match(v)
+            if not self.pattern.search(v):
+                raise MatchInvalid(self.msg or 'does not match regular expression')
         except TypeError:
-            raise MatchInvalid("expected string or buffer")
-        if not match:
-            raise MatchInvalid(self.msg or 'does not match regular expression')
+            raise MatchInvalid(self.msg or 'expected string or buffer')
         return v
 
     def __repr__(self):
