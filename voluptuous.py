@@ -907,7 +907,7 @@ class Marker(object):
         return str(self.schema)
 
     def __repr__(self):
-        return repr(self.schema)
+        return 'Marker(%r, msg=%r)' % (self.schema, self.msg)
 
     def __lt__(self, other):
         return self.schema < other.schema
