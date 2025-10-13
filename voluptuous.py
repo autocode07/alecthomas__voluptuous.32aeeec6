@@ -1156,20 +1156,20 @@ def message(default=None, cls=None):
         ... except MultipleInvalid as e:
         ...   assert isinstance(e.errors[0], IntegerInvalid)
     """
-    if cls and not issubclass(cls, Invalid):
-        raise SchemaError("message can only use subclases of Invalid as custom class")
-
     def decorator(f):
-        @wraps(f)
-        def check(msg=None, clsoverride=None):
-            @wraps(f)
-            def wrapper(*args, **kwargs):
+        def wrapper(msg=None, clsoverride=None):
+            def validator(v):
                 try:
-                    return f(*args, **kwargs)
-                except ValueError:
-                    raise (clsoverride or cls or ValueInvalid)(msg or default or 'invalid value')
-            return wrapper
-        return check
+                    return f(v)
+                except Exception:
+                    error_msg = msg if msg is not None else default
+                    error_cls = clsoverride if clsoverride is not None else cls
+                    if error_cls:
+                        raise error_cls(error_msg)
+                    else:
+                        raise Invalid(error_msg)
+            return validator
+        return wrapper
     return decorator
 
 
