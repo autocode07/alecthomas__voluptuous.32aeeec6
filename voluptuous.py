@@ -1588,19 +1588,29 @@ class Clamp(object):
     """
 
     def __init__(self, min=None, max=None, msg=None):
+        """TODO: Implement this function"""
         self.min = min
         self.max = max
         self.msg = msg
 
     def __call__(self, v):
+        """TODO: Implement this function"""
         if self.min is not None and v < self.min:
-            v = self.min
+            return self.min
         if self.max is not None and v > self.max:
-            v = self.max
+            return self.max
         return v
 
     def __repr__(self):
-        return 'Clamp(min=%s, max=%s)' % (self.min, self.max)
+        """TODO: Implement this function"""
+        args = []
+        if self.min is not None:
+            args.append(f"min={self.min}")
+        if self.max is not None:
+            args.append(f"max={self.max}")
+        if self.msg is not None:
+            args.append(f"msg={self.msg!r}")
+        return f"Clamp({', '.join(args)})"
 
 
 class LengthInvalid(Invalid):
