@@ -728,7 +728,8 @@ class Schema(object):
         >>> validator([1])
         [1]
         """
-        return self._compile_sequence(schema, list)
+        """TODO: Implement this function"""
+        pass
 
     def extend(self, schema, required=None, extra=None):
         """Create a new `Schema` by merging this and the provided `schema`.
@@ -878,11 +879,12 @@ def _iterate_object(obj):
                 yield (key, getattr(obj, key))
     raise StopIteration()
 
-
 class Object(dict):
     """Indicate that we should work with attributes, not keys."""
 
     def __init__(self, schema, cls=UNDEFINED):
+        """Initialize Object validator with schema and optional class constraint."""
+        super(Object, self).__init__(schema)
         self.cls = cls
         super(Object, self).__init__(schema)
 
